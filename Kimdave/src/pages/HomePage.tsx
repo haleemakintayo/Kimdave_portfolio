@@ -10,12 +10,12 @@ import { ProjectCard } from '../components/work/ProjectCard';
 import { Accordion } from '../components/ui/Accordion';
 import { ResponsivePhoto } from '../components/ui/ResponsivePhoto';
 import { toProjectImage } from '../data/generated/curatedAssets';
-import hero800Webp from '../assets/hero/hero-editorial-portrait-800.webp';
-import hero1400Webp from '../assets/hero/hero-editorial-portrait-1400.webp';
-import hero2000Webp from '../assets/hero/hero-editorial-portrait-2000.webp';
-import hero800Jpg from '../assets/hero/hero-editorial-portrait-800.jpg';
-import hero1400Jpg from '../assets/hero/hero-editorial-portrait-1400.jpg';
-import hero2000Jpg from '../assets/hero/hero-editorial-portrait-2000.jpg';
+import hero800Webp from '../assets/hero/hero-portrait-0173-800.webp';
+import hero1400Webp from '../assets/hero/hero-portrait-0173-1400.webp';
+import hero2000Webp from '../assets/hero/hero-portrait-0173-2000.webp';
+import hero800Jpg from '../assets/hero/hero-portrait-0173-800.jpg';
+import hero1400Jpg from '../assets/hero/hero-portrait-0173-1400.jpg';
+import hero2000Jpg from '../assets/hero/hero-portrait-0173-2000.jpg';
 
 const HERO_SIZES = '(min-width: 1200px) 840px, (min-width: 960px) 58vw, 100vw';
 
@@ -42,7 +42,7 @@ export const HomePage: React.FC = () => {
               src={hero1400Jpg}
               srcSet={`${hero800Jpg} 800w, ${hero1400Jpg} 1400w, ${hero2000Jpg} 2000w`}
               sizes={HERO_SIZES}
-              alt="Editorial studio group portrait of four subjects in tailored attire photographed by Kim Dave against a dark charcoal backdrop"
+              alt="Studio portrait of a smiling subject in a pearl-embellished double-breasted suit seated in a velvet armchair against a warm espresso backdrop, photographed by Kim Dave"
               className="hero-bg-img"
               width={2000}
               height={2500}
@@ -180,7 +180,7 @@ export const HomePage: React.FC = () => {
                 Meet Ayinde David Oluwatimileyin
               </h2>
               <p className="about-teaser-text">
-                Based in Lagos, Nigeria, Ayinde David Oluwatimileyin photographs editorial portraits, milestone birthdays, commercial campaigns, and live events under the name Kim Dave.
+                Based in Lagos, Nigeria, Ayinde David Oluwatimileyin photographs editorial portraits, milestone birthdays, commercial campaigns, and corporate and live events under the name Kim Dave.
               </p>
               <p className="about-teaser-text">
                 Clients work with him for calm, clear direction on set and colour grading that respects natural skin texture and wardrobe detail. From a focused studio headshot to a full-day celebration, every brief is planned and confirmed with David directly.

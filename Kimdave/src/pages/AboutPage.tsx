@@ -40,7 +40,7 @@ export const AboutPage: React.FC = () => {
             Ayinde David Oluwatimileyin, the eye behind Kim Dave Photography.
           </h1>
           <p style={{ fontSize: '1.22rem', color: 'var(--text-secondary)', lineHeight: '1.6' }}>
-            Based in Lagos, Nigeria, David shoots editorial portraits, milestone sessions, brand campaigns, and live events. Every shoot pairs calm direction on set with natural, true-to-life colour grading.
+            Based in Lagos, Nigeria, David shoots editorial portraits, milestone sessions, brand campaigns, and corporate and live events. Every shoot pairs calm direction on set with natural, true-to-life colour grading.
           </p>
         </header>
 
@@ -65,7 +65,7 @@ export const AboutPage: React.FC = () => {
                 Most people walk onto a set unsure how to stand or what to do with their hands. Ayinde David Oluwatimileyin, known professionally as Kim Dave, starts every session by taking that pressure off. Before a single shutter clicks, he talks through your wardrobe, lighting mood, and references so you know how the shoot will unfold.
               </p>
               <p>
-                Working out of Lagos, David moves comfortably between controlled studio photography and fast-moving live occasions. His studio calendar spans editorial portraiture, birthday shoots, corporate headshots, family milestones, and commercial campaigns. Outside the studio, he documents weddings, concerts, graduations, and cultural celebrations with the same attention to posture, expression, and light.
+                Working out of Lagos, David moves comfortably between controlled studio photography and fast-moving live occasions. His studio calendar spans editorial portraiture, birthday shoots, corporate headshots, family milestones, and commercial campaigns. Outside the studio, he covers corporate events, weddings, concerts, graduations, and cultural celebrations with the same attention to posture, expression, and light.
               </p>
               <p>
                 Spending time around portrait archives and exhibition spaces keeps his eye anchored on photographs that hold up years later. Skin texture, woven fabrics, sharp tailoring, and monochrome contrast keep their depth cleanly across prints and screens. Every enquiry is scoped and confirmed personally with David before a date is locked in.

@@ -109,9 +109,9 @@ def main() -> None:
 
     rows.extend(
         generate_derivatives(
-            source_path=RAW_DIR / "IMG_2988.jpg",
+            source_path=RAW_DIR / "IMG_0173.jpg",
             out_dir=HERO_OUT_DIR,
-            base_name="hero-editorial-portrait",
+            base_name="hero-portrait-0173",
             widths=[800, 1400, 2000],
             webp_caps={2000: WEBP_MAX_BYTES_2000},
         )
@@ -119,9 +119,9 @@ def main() -> None:
 
     rows.extend(
         generate_derivatives(
-            source_path=RAW_DIR / "IMG_0173.jpg",
+            source_path=RAW_DIR / "IMG_2988.jpg",
             out_dir=GALLERY_OUT_DIR,
-            base_name="birthday-portrait-0173",
+            base_name="group-editorial-2988",
             widths=[1200],
         )
     )
