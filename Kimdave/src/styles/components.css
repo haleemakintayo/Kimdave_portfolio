@@ -1577,6 +1577,13 @@
   .gallery-item--landscape {
     grid-column: 1 / -1;
   }
+
+  .gallery-item--solo-portrait {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 680px;
+    justify-self: center;
+  }
 }
 
 .gallery-item {

@@ -1,0 +1,410 @@
+/* Optical Viewfinder & Focal-Plane Shutter Splashscreen */
+
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Split focal-plane shutter curtains */
+.splash-blade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background-color: #0E0E0E;
+  will-change: transform;
+  transition: transform 500ms cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 1;
+}
+
+.splash-blade--top {
+  top: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+.splash-blade--bottom {
+  bottom: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle gold shutter seam catches light as the curtains part */
+.splash-blade--top::after,
+.splash-blade--bottom::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgba(212, 175, 55, 0) 0%,
+    rgba(212, 175, 55, 0.65) 28%,
+    rgba(212, 175, 55, 0.85) 50%,
+    rgba(212, 175, 55, 0.65) 72%,
+    rgba(212, 175, 55, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.splash-blade--top::after {
+  bottom: 0;
+}
+
+.splash-blade--bottom::before {
+  top: 0;
+}
+
+.splash-overlay--splitting {
+  pointer-events: none;
+}
+
+.splash-overlay--fast .splash-blade {
+  transition-duration: 340ms;
+}
+
+.splash-overlay--splitting .splash-blade--top {
+  transform: translate3d(0, -102%, 0);
+}
+
+.splash-overlay--splitting .splash-blade--bottom {
+  transform: translate3d(0, 102%, 0);
+}
+
+.splash-overlay--splitting .splash-blade--top::after,
+.splash-overlay--splitting .splash-blade--bottom::before {
+  opacity: 1;
+}
+
+/* Foreground viewfinder & wordmark stage */
+.splash-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.splash-overlay--splitting .splash-stage {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+/* Optical viewfinder crop frame */
+.splash-viewfinder {
+  position: absolute;
+  inset: clamp(1.25rem, 4vw, 3rem);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.045);
+  animation: splashViewfinderLock 480ms cubic-bezier(0.16, 1, 0.3, 1) 40ms forwards;
+}
+
+.splash-corner {
+  position: absolute;
+  width: clamp(18px, 3vw, 28px);
+  height: clamp(18px, 3vw, 28px);
+  border-color: rgba(212, 175, 55, 0.72);
+  border-style: solid;
+  border-width: 0;
+}
+
+.splash-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.splash-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.splash-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.splash-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* Viewfinder exposure telemetry */
+.splash-hud {
+  position: absolute;
+  left: clamp(0.75rem, 2vw, 1.35rem);
+  right: clamp(0.75rem, 2vw, 1.35rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.05vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.splash-hud--top {
+  top: clamp(0.75rem, 1.8vw, 1.15rem);
+}
+
+.splash-hud--bottom {
+  bottom: clamp(0.5rem, 1.5vw, 0.9rem);
+}
+
+.splash-hud-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.splash-hud-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.splash-hud-sep {
+  color: rgba(212, 175, 55, 0.7);
+}
+
+/* Gold autofocus lock indicator */
+.splash-af-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #D4AF37;
+  opacity: 0;
+  transform: scale(0.4);
+  animation: splashAfLock 420ms cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards;
+}
+
+/* Faint optical center reticle behind wordmark */
+.splash-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  color: rgba(212, 175, 55, 0.24);
+  transform: translate(-50%, -50%) scale(1.25);
+  opacity: 0;
+  animation: splashReticleSnap 540ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+}
+
+/* Kinetic Cinzel Brand Lockup */
+.splash-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  padding: 0 1.25rem;
+  max-width: 100%;
+}
+
+.splash-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0;
+}
+
+.splash-wordmark {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6.2vw, 4.65rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: #FFFFFF;
+  transform: translate3d(0, 114%, 0);
+  animation: splashMaskRise 640ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
+}
+
+.splash-focal-rule {
+  display: block;
+  width: min(260px, 56vw);
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgba(212, 175, 55, 0) 0%,
+    #D4AF37 50%,
+    rgba(212, 175, 55, 0) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: splashRuleDraw 520ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
+}
+
+.splash-subtitle {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1.35vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: #D4AF37;
+  transform: translate3d(0, -118%, 0);
+  animation: splashMaskDrop 560ms cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards;
+}
+
+/* Accessible skip button baseline-aligned inside bottom HUD */
+.splash-skip-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  animation: splashSkipFade 320ms ease-out 260ms forwards;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.splash-skip-btn:hover {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.splash-skip-btn:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+  color: #FFFFFF;
+}
+
+/* Keyframes */
+@keyframes splashViewfinderLock {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashAfLock {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashReticleSnap {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes splashMaskRise {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes splashRuleDraw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashMaskDrop {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes splashSkipFade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: gentle opacity fade without shutter movement or text travel */
+@media (prefers-reduced-motion: reduce) {
+  .splash-overlay {
+    background-color: #0E0E0E;
+    transition: opacity 280ms ease-out;
+  }
+
+  .splash-overlay--splitting {
+    opacity: 0;
+  }
+
+  .splash-blade {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .splash-viewfinder,
+  .splash-af-dot,
+  .splash-reticle,
+  .splash-wordmark,
+  .splash-focal-rule,
+  .splash-subtitle,
+  .splash-skip-btn {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .splash-reticle {
+    transform: translate(-50%, -50%);
+    opacity: 0.55;
+  }
+
+  .splash-overlay--splitting .splash-stage {
+    transform: none;
+    opacity: 0;
+  }
+}

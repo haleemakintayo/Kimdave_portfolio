@@ -162,6 +162,122 @@ import about_gallery_kim_07_w800 from '../../assets/projects/about-kim-dave/abou
 import about_gallery_kim_07_w1600 from '../../assets/projects/about-kim-dave/about-gallery-kim-07-1600.webp';
 import about_gallery_kim_07_j800 from '../../assets/projects/about-kim-dave/about-gallery-kim-07-800.jpg';
 import about_gallery_kim_07_j1600 from '../../assets/projects/about-kim-dave/about-gallery-kim-07-1600.jpg';
+import oou35_01_img_0597_w800 from '../../assets/projects/oou-35th-convocation/oou35-01-img-0597-800.webp';
+import oou35_01_img_0597_w1600 from '../../assets/projects/oou-35th-convocation/oou35-01-img-0597-1600.webp';
+import oou35_01_img_0597_j800 from '../../assets/projects/oou-35th-convocation/oou35-01-img-0597-800.jpg';
+import oou35_01_img_0597_j1600 from '../../assets/projects/oou-35th-convocation/oou35-01-img-0597-1600.jpg';
+import oou35_02_img_2825_w800 from '../../assets/projects/oou-35th-convocation/oou35-02-img-2825-800.webp';
+import oou35_02_img_2825_w1600 from '../../assets/projects/oou-35th-convocation/oou35-02-img-2825-1600.webp';
+import oou35_02_img_2825_j800 from '../../assets/projects/oou-35th-convocation/oou35-02-img-2825-800.jpg';
+import oou35_02_img_2825_j1600 from '../../assets/projects/oou-35th-convocation/oou35-02-img-2825-1600.jpg';
+import oou35_03_img_0611_w800 from '../../assets/projects/oou-35th-convocation/oou35-03-img-0611-800.webp';
+import oou35_03_img_0611_w1600 from '../../assets/projects/oou-35th-convocation/oou35-03-img-0611-1600.webp';
+import oou35_03_img_0611_j800 from '../../assets/projects/oou-35th-convocation/oou35-03-img-0611-800.jpg';
+import oou35_03_img_0611_j1600 from '../../assets/projects/oou-35th-convocation/oou35-03-img-0611-1600.jpg';
+import oou35_04_img_0619_w800 from '../../assets/projects/oou-35th-convocation/oou35-04-img-0619-800.webp';
+import oou35_04_img_0619_w1600 from '../../assets/projects/oou-35th-convocation/oou35-04-img-0619-1600.webp';
+import oou35_04_img_0619_j800 from '../../assets/projects/oou-35th-convocation/oou35-04-img-0619-800.jpg';
+import oou35_04_img_0619_j1600 from '../../assets/projects/oou-35th-convocation/oou35-04-img-0619-1600.jpg';
+import oou35_05_img_0636_w800 from '../../assets/projects/oou-35th-convocation/oou35-05-img-0636-800.webp';
+import oou35_05_img_0636_w1600 from '../../assets/projects/oou-35th-convocation/oou35-05-img-0636-1600.webp';
+import oou35_05_img_0636_j800 from '../../assets/projects/oou-35th-convocation/oou35-05-img-0636-800.jpg';
+import oou35_05_img_0636_j1600 from '../../assets/projects/oou-35th-convocation/oou35-05-img-0636-1600.jpg';
+import oou35_06_img_0833_w800 from '../../assets/projects/oou-35th-convocation/oou35-06-img-0833-800.webp';
+import oou35_06_img_0833_w1600 from '../../assets/projects/oou-35th-convocation/oou35-06-img-0833-1600.webp';
+import oou35_06_img_0833_j800 from '../../assets/projects/oou-35th-convocation/oou35-06-img-0833-800.jpg';
+import oou35_06_img_0833_j1600 from '../../assets/projects/oou-35th-convocation/oou35-06-img-0833-1600.jpg';
+import oou35_07_img_0747_w800 from '../../assets/projects/oou-35th-convocation/oou35-07-img-0747-800.webp';
+import oou35_07_img_0747_w1600 from '../../assets/projects/oou-35th-convocation/oou35-07-img-0747-1600.webp';
+import oou35_07_img_0747_j800 from '../../assets/projects/oou-35th-convocation/oou35-07-img-0747-800.jpg';
+import oou35_07_img_0747_j1600 from '../../assets/projects/oou-35th-convocation/oou35-07-img-0747-1600.jpg';
+import oou35_08_img_0629_w800 from '../../assets/projects/oou-35th-convocation/oou35-08-img-0629-800.webp';
+import oou35_08_img_0629_w1600 from '../../assets/projects/oou-35th-convocation/oou35-08-img-0629-1600.webp';
+import oou35_08_img_0629_j800 from '../../assets/projects/oou-35th-convocation/oou35-08-img-0629-800.jpg';
+import oou35_08_img_0629_j1600 from '../../assets/projects/oou-35th-convocation/oou35-08-img-0629-1600.jpg';
+import oou35_09_img_0630_w800 from '../../assets/projects/oou-35th-convocation/oou35-09-img-0630-800.webp';
+import oou35_09_img_0630_w1600 from '../../assets/projects/oou-35th-convocation/oou35-09-img-0630-1600.webp';
+import oou35_09_img_0630_j800 from '../../assets/projects/oou-35th-convocation/oou35-09-img-0630-800.jpg';
+import oou35_09_img_0630_j1600 from '../../assets/projects/oou-35th-convocation/oou35-09-img-0630-1600.jpg';
+import oou35_10_img_0642_w800 from '../../assets/projects/oou-35th-convocation/oou35-10-img-0642-800.webp';
+import oou35_10_img_0642_w1600 from '../../assets/projects/oou-35th-convocation/oou35-10-img-0642-1600.webp';
+import oou35_10_img_0642_j800 from '../../assets/projects/oou-35th-convocation/oou35-10-img-0642-800.jpg';
+import oou35_10_img_0642_j1600 from '../../assets/projects/oou-35th-convocation/oou35-10-img-0642-1600.jpg';
+import oou35_11_img_0694_w800 from '../../assets/projects/oou-35th-convocation/oou35-11-img-0694-800.webp';
+import oou35_11_img_0694_w1600 from '../../assets/projects/oou-35th-convocation/oou35-11-img-0694-1600.webp';
+import oou35_11_img_0694_j800 from '../../assets/projects/oou-35th-convocation/oou35-11-img-0694-800.jpg';
+import oou35_11_img_0694_j1600 from '../../assets/projects/oou-35th-convocation/oou35-11-img-0694-1600.jpg';
+import oou35_12_img_2731_w800 from '../../assets/projects/oou-35th-convocation/oou35-12-img-2731-800.webp';
+import oou35_12_img_2731_w1600 from '../../assets/projects/oou-35th-convocation/oou35-12-img-2731-1600.webp';
+import oou35_12_img_2731_j800 from '../../assets/projects/oou-35th-convocation/oou35-12-img-2731-800.jpg';
+import oou35_12_img_2731_j1600 from '../../assets/projects/oou-35th-convocation/oou35-12-img-2731-1600.jpg';
+import oou35_13_img_0734_w800 from '../../assets/projects/oou-35th-convocation/oou35-13-img-0734-800.webp';
+import oou35_13_img_0734_w1600 from '../../assets/projects/oou-35th-convocation/oou35-13-img-0734-1600.webp';
+import oou35_13_img_0734_j800 from '../../assets/projects/oou-35th-convocation/oou35-13-img-0734-800.jpg';
+import oou35_13_img_0734_j1600 from '../../assets/projects/oou-35th-convocation/oou35-13-img-0734-1600.jpg';
+import oou35_14_img_0735_w800 from '../../assets/projects/oou-35th-convocation/oou35-14-img-0735-800.webp';
+import oou35_14_img_0735_w1600 from '../../assets/projects/oou-35th-convocation/oou35-14-img-0735-1600.webp';
+import oou35_14_img_0735_j800 from '../../assets/projects/oou-35th-convocation/oou35-14-img-0735-800.jpg';
+import oou35_14_img_0735_j1600 from '../../assets/projects/oou-35th-convocation/oou35-14-img-0735-1600.jpg';
+import oou35_15_img_0728_w800 from '../../assets/projects/oou-35th-convocation/oou35-15-img-0728-800.webp';
+import oou35_15_img_0728_w1600 from '../../assets/projects/oou-35th-convocation/oou35-15-img-0728-1600.webp';
+import oou35_15_img_0728_j800 from '../../assets/projects/oou-35th-convocation/oou35-15-img-0728-800.jpg';
+import oou35_15_img_0728_j1600 from '../../assets/projects/oou-35th-convocation/oou35-15-img-0728-1600.jpg';
+import oou35_16_img_0755_w800 from '../../assets/projects/oou-35th-convocation/oou35-16-img-0755-800.webp';
+import oou35_16_img_0755_w1600 from '../../assets/projects/oou-35th-convocation/oou35-16-img-0755-1600.webp';
+import oou35_16_img_0755_j800 from '../../assets/projects/oou-35th-convocation/oou35-16-img-0755-800.jpg';
+import oou35_16_img_0755_j1600 from '../../assets/projects/oou-35th-convocation/oou35-16-img-0755-1600.jpg';
+import oou35_17_img_2704_w800 from '../../assets/projects/oou-35th-convocation/oou35-17-img-2704-800.webp';
+import oou35_17_img_2704_w1600 from '../../assets/projects/oou-35th-convocation/oou35-17-img-2704-1600.webp';
+import oou35_17_img_2704_j800 from '../../assets/projects/oou-35th-convocation/oou35-17-img-2704-800.jpg';
+import oou35_17_img_2704_j1600 from '../../assets/projects/oou-35th-convocation/oou35-17-img-2704-1600.jpg';
+import oou35_18_img_2705_w800 from '../../assets/projects/oou-35th-convocation/oou35-18-img-2705-800.webp';
+import oou35_18_img_2705_w1600 from '../../assets/projects/oou-35th-convocation/oou35-18-img-2705-1600.webp';
+import oou35_18_img_2705_j800 from '../../assets/projects/oou-35th-convocation/oou35-18-img-2705-800.jpg';
+import oou35_18_img_2705_j1600 from '../../assets/projects/oou-35th-convocation/oou35-18-img-2705-1600.jpg';
+import oou35_19_img_2729_w800 from '../../assets/projects/oou-35th-convocation/oou35-19-img-2729-800.webp';
+import oou35_19_img_2729_w1600 from '../../assets/projects/oou-35th-convocation/oou35-19-img-2729-1600.webp';
+import oou35_19_img_2729_j800 from '../../assets/projects/oou-35th-convocation/oou35-19-img-2729-800.jpg';
+import oou35_19_img_2729_j1600 from '../../assets/projects/oou-35th-convocation/oou35-19-img-2729-1600.jpg';
+import oou35_20_img_0774_w800 from '../../assets/projects/oou-35th-convocation/oou35-20-img-0774-800.webp';
+import oou35_20_img_0774_w1600 from '../../assets/projects/oou-35th-convocation/oou35-20-img-0774-1600.webp';
+import oou35_20_img_0774_j800 from '../../assets/projects/oou-35th-convocation/oou35-20-img-0774-800.jpg';
+import oou35_20_img_0774_j1600 from '../../assets/projects/oou-35th-convocation/oou35-20-img-0774-1600.jpg';
+import oou35_21_img_0650_w800 from '../../assets/projects/oou-35th-convocation/oou35-21-img-0650-800.webp';
+import oou35_21_img_0650_w1600 from '../../assets/projects/oou-35th-convocation/oou35-21-img-0650-1600.webp';
+import oou35_21_img_0650_j800 from '../../assets/projects/oou-35th-convocation/oou35-21-img-0650-800.jpg';
+import oou35_21_img_0650_j1600 from '../../assets/projects/oou-35th-convocation/oou35-21-img-0650-1600.jpg';
+import oou35_22_img_0673_w800 from '../../assets/projects/oou-35th-convocation/oou35-22-img-0673-800.webp';
+import oou35_22_img_0673_w1600 from '../../assets/projects/oou-35th-convocation/oou35-22-img-0673-1600.webp';
+import oou35_22_img_0673_j800 from '../../assets/projects/oou-35th-convocation/oou35-22-img-0673-800.jpg';
+import oou35_22_img_0673_j1600 from '../../assets/projects/oou-35th-convocation/oou35-22-img-0673-1600.jpg';
+import oou35_23_img_0724_w800 from '../../assets/projects/oou-35th-convocation/oou35-23-img-0724-800.webp';
+import oou35_23_img_0724_w1600 from '../../assets/projects/oou-35th-convocation/oou35-23-img-0724-1600.webp';
+import oou35_23_img_0724_j800 from '../../assets/projects/oou-35th-convocation/oou35-23-img-0724-800.jpg';
+import oou35_23_img_0724_j1600 from '../../assets/projects/oou-35th-convocation/oou35-23-img-0724-1600.jpg';
+import oou35_24_img_0685_w800 from '../../assets/projects/oou-35th-convocation/oou35-24-img-0685-800.webp';
+import oou35_24_img_0685_w1600 from '../../assets/projects/oou-35th-convocation/oou35-24-img-0685-1600.webp';
+import oou35_24_img_0685_j800 from '../../assets/projects/oou-35th-convocation/oou35-24-img-0685-800.jpg';
+import oou35_24_img_0685_j1600 from '../../assets/projects/oou-35th-convocation/oou35-24-img-0685-1600.jpg';
+import oou35_25_img_0858_w800 from '../../assets/projects/oou-35th-convocation/oou35-25-img-0858-800.webp';
+import oou35_25_img_0858_w1600 from '../../assets/projects/oou-35th-convocation/oou35-25-img-0858-1600.webp';
+import oou35_25_img_0858_j800 from '../../assets/projects/oou-35th-convocation/oou35-25-img-0858-800.jpg';
+import oou35_25_img_0858_j1600 from '../../assets/projects/oou-35th-convocation/oou35-25-img-0858-1600.jpg';
+import oou35_26_img_0809_w800 from '../../assets/projects/oou-35th-convocation/oou35-26-img-0809-800.webp';
+import oou35_26_img_0809_w1600 from '../../assets/projects/oou-35th-convocation/oou35-26-img-0809-1600.webp';
+import oou35_26_img_0809_j800 from '../../assets/projects/oou-35th-convocation/oou35-26-img-0809-800.jpg';
+import oou35_26_img_0809_j1600 from '../../assets/projects/oou-35th-convocation/oou35-26-img-0809-1600.jpg';
+import oou35_27_img_0670_2_w800 from '../../assets/projects/oou-35th-convocation/oou35-27-img-0670-2-800.webp';
+import oou35_27_img_0670_2_w1600 from '../../assets/projects/oou-35th-convocation/oou35-27-img-0670-2-1600.webp';
+import oou35_27_img_0670_2_j800 from '../../assets/projects/oou-35th-convocation/oou35-27-img-0670-2-800.jpg';
+import oou35_27_img_0670_2_j1600 from '../../assets/projects/oou-35th-convocation/oou35-27-img-0670-2-1600.jpg';
+import oou35_28_img_0888_w800 from '../../assets/projects/oou-35th-convocation/oou35-28-img-0888-800.webp';
+import oou35_28_img_0888_w1600 from '../../assets/projects/oou-35th-convocation/oou35-28-img-0888-1600.webp';
+import oou35_28_img_0888_j800 from '../../assets/projects/oou-35th-convocation/oou35-28-img-0888-800.jpg';
+import oou35_28_img_0888_j1600 from '../../assets/projects/oou-35th-convocation/oou35-28-img-0888-1600.jpg';
+import oou35_29_img_0928_w800 from '../../assets/projects/oou-35th-convocation/oou35-29-img-0928-800.webp';
+import oou35_29_img_0928_w1600 from '../../assets/projects/oou-35th-convocation/oou35-29-img-0928-1600.webp';
+import oou35_29_img_0928_j800 from '../../assets/projects/oou-35th-convocation/oou35-29-img-0928-800.jpg';
+import oou35_29_img_0928_j1600 from '../../assets/projects/oou-35th-convocation/oou35-29-img-0928-1600.jpg';
 
 export interface CuratedAssetRecord {
   readonly id: string;
@@ -615,6 +731,325 @@ export const curatedAssets = {
     webp1600: about_gallery_kim_07_w1600,
     jpg800: about_gallery_kim_07_j800,
     jpg1600: about_gallery_kim_07_j1600,
+  },
+  'oou35-01': {
+    id: 'oou35-01',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: oou35_01_img_0597_w800,
+    webp1600: oou35_01_img_0597_w1600,
+    jpg800: oou35_01_img_0597_j800,
+    jpg1600: oou35_01_img_0597_j1600,
+  },
+  'oou35-02': {
+    id: 'oou35-02',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: oou35_02_img_2825_w800,
+    webp1600: oou35_02_img_2825_w1600,
+    jpg800: oou35_02_img_2825_j800,
+    jpg1600: oou35_02_img_2825_j1600,
+  },
+  'oou35-03': {
+    id: 'oou35-03',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_03_img_0611_w800,
+    webp1600: oou35_03_img_0611_w1600,
+    jpg800: oou35_03_img_0611_j800,
+    jpg1600: oou35_03_img_0611_j1600,
+  },
+  'oou35-04': {
+    id: 'oou35-04',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_04_img_0619_w800,
+    webp1600: oou35_04_img_0619_w1600,
+    jpg800: oou35_04_img_0619_j800,
+    jpg1600: oou35_04_img_0619_j1600,
+  },
+  'oou35-05': {
+    id: 'oou35-05',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_05_img_0636_w800,
+    webp1600: oou35_05_img_0636_w1600,
+    jpg800: oou35_05_img_0636_j800,
+    jpg1600: oou35_05_img_0636_j1600,
+  },
+  'oou35-06': {
+    id: 'oou35-06',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1280,
+    orientation: 'landscape',
+    webp800: oou35_06_img_0833_w800,
+    webp1600: oou35_06_img_0833_w1600,
+    jpg800: oou35_06_img_0833_j800,
+    jpg1600: oou35_06_img_0833_j1600,
+  },
+  'oou35-07': {
+    id: 'oou35-07',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1200,
+    orientation: 'landscape',
+    webp800: oou35_07_img_0747_w800,
+    webp1600: oou35_07_img_0747_w1600,
+    jpg800: oou35_07_img_0747_j800,
+    jpg1600: oou35_07_img_0747_j1600,
+  },
+  'oou35-08': {
+    id: 'oou35-08',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_08_img_0629_w800,
+    webp1600: oou35_08_img_0629_w1600,
+    jpg800: oou35_08_img_0629_j800,
+    jpg1600: oou35_08_img_0629_j1600,
+  },
+  'oou35-09': {
+    id: 'oou35-09',
+    projectSlug: 'oou-35th-convocation',
+    width: 1030,
+    height: 1288,
+    orientation: 'portrait',
+    webp800: oou35_09_img_0630_w800,
+    webp1600: oou35_09_img_0630_w1600,
+    jpg800: oou35_09_img_0630_j800,
+    jpg1600: oou35_09_img_0630_j1600,
+  },
+  'oou35-10': {
+    id: 'oou35-10',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: oou35_10_img_0642_w800,
+    webp1600: oou35_10_img_0642_w1600,
+    jpg800: oou35_10_img_0642_j800,
+    jpg1600: oou35_10_img_0642_j1600,
+  },
+  'oou35-11': {
+    id: 'oou35-11',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1280,
+    orientation: 'landscape',
+    webp800: oou35_11_img_0694_w800,
+    webp1600: oou35_11_img_0694_w1600,
+    jpg800: oou35_11_img_0694_j800,
+    jpg1600: oou35_11_img_0694_j1600,
+  },
+  'oou35-12': {
+    id: 'oou35-12',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 881,
+    orientation: 'landscape',
+    webp800: oou35_12_img_2731_w800,
+    webp1600: oou35_12_img_2731_w1600,
+    jpg800: oou35_12_img_2731_j800,
+    jpg1600: oou35_12_img_2731_j1600,
+  },
+  'oou35-13': {
+    id: 'oou35-13',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_13_img_0734_w800,
+    webp1600: oou35_13_img_0734_w1600,
+    jpg800: oou35_13_img_0734_j800,
+    jpg1600: oou35_13_img_0734_j1600,
+  },
+  'oou35-14': {
+    id: 'oou35-14',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_14_img_0735_w800,
+    webp1600: oou35_14_img_0735_w1600,
+    jpg800: oou35_14_img_0735_j800,
+    jpg1600: oou35_14_img_0735_j1600,
+  },
+  'oou35-15': {
+    id: 'oou35-15',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1280,
+    orientation: 'landscape',
+    webp800: oou35_15_img_0728_w800,
+    webp1600: oou35_15_img_0728_w1600,
+    jpg800: oou35_15_img_0728_j800,
+    jpg1600: oou35_15_img_0728_j1600,
+  },
+  'oou35-16': {
+    id: 'oou35-16',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1200,
+    orientation: 'landscape',
+    webp800: oou35_16_img_0755_w800,
+    webp1600: oou35_16_img_0755_w1600,
+    jpg800: oou35_16_img_0755_j800,
+    jpg1600: oou35_16_img_0755_j1600,
+  },
+  'oou35-17': {
+    id: 'oou35-17',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1200,
+    orientation: 'landscape',
+    webp800: oou35_17_img_2704_w800,
+    webp1600: oou35_17_img_2704_w1600,
+    jpg800: oou35_17_img_2704_j800,
+    jpg1600: oou35_17_img_2704_j1600,
+  },
+  'oou35-18': {
+    id: 'oou35-18',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1200,
+    orientation: 'landscape',
+    webp800: oou35_18_img_2705_w800,
+    webp1600: oou35_18_img_2705_w1600,
+    jpg800: oou35_18_img_2705_j800,
+    jpg1600: oou35_18_img_2705_j1600,
+  },
+  'oou35-19': {
+    id: 'oou35-19',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1143,
+    orientation: 'landscape',
+    webp800: oou35_19_img_2729_w800,
+    webp1600: oou35_19_img_2729_w1600,
+    jpg800: oou35_19_img_2729_j800,
+    jpg1600: oou35_19_img_2729_j1600,
+  },
+  'oou35-20': {
+    id: 'oou35-20',
+    projectSlug: 'oou-35th-convocation',
+    width: 1522,
+    height: 2030,
+    orientation: 'portrait',
+    webp800: oou35_20_img_0774_w800,
+    webp1600: oou35_20_img_0774_w1600,
+    jpg800: oou35_20_img_0774_j800,
+    jpg1600: oou35_20_img_0774_j1600,
+  },
+  'oou35-21': {
+    id: 'oou35-21',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: oou35_21_img_0650_w800,
+    webp1600: oou35_21_img_0650_w1600,
+    jpg800: oou35_21_img_0650_j800,
+    jpg1600: oou35_21_img_0650_j1600,
+  },
+  'oou35-22': {
+    id: 'oou35-22',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_22_img_0673_w800,
+    webp1600: oou35_22_img_0673_w1600,
+    jpg800: oou35_22_img_0673_j800,
+    jpg1600: oou35_22_img_0673_j1600,
+  },
+  'oou35-23': {
+    id: 'oou35-23',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_23_img_0724_w800,
+    webp1600: oou35_23_img_0724_w1600,
+    jpg800: oou35_23_img_0724_j800,
+    jpg1600: oou35_23_img_0724_j1600,
+  },
+  'oou35-24': {
+    id: 'oou35-24',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_24_img_0685_w800,
+    webp1600: oou35_24_img_0685_w1600,
+    jpg800: oou35_24_img_0685_j800,
+    jpg1600: oou35_24_img_0685_j1600,
+  },
+  'oou35-25': {
+    id: 'oou35-25',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: oou35_25_img_0858_w800,
+    webp1600: oou35_25_img_0858_w1600,
+    jpg800: oou35_25_img_0858_j800,
+    jpg1600: oou35_25_img_0858_j1600,
+  },
+  'oou35-26': {
+    id: 'oou35-26',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: oou35_26_img_0809_w800,
+    webp1600: oou35_26_img_0809_w1600,
+    jpg800: oou35_26_img_0809_j800,
+    jpg1600: oou35_26_img_0809_j1600,
+  },
+  'oou35-27': {
+    id: 'oou35-27',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_27_img_0670_2_w800,
+    webp1600: oou35_27_img_0670_2_w1600,
+    jpg800: oou35_27_img_0670_2_j800,
+    jpg1600: oou35_27_img_0670_2_j1600,
+  },
+  'oou35-28': {
+    id: 'oou35-28',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1143,
+    orientation: 'landscape',
+    webp800: oou35_28_img_0888_w800,
+    webp1600: oou35_28_img_0888_w1600,
+    jpg800: oou35_28_img_0888_j800,
+    jpg1600: oou35_28_img_0888_j1600,
+  },
+  'oou35-29': {
+    id: 'oou35-29',
+    projectSlug: 'oou-35th-convocation',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: oou35_29_img_0928_w800,
+    webp1600: oou35_29_img_0928_w1600,
+    jpg800: oou35_29_img_0928_j800,
+    jpg1600: oou35_29_img_0928_j1600,
   },
 } as const satisfies Record<string, CuratedAssetRecord>;
 

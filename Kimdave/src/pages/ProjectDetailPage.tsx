@@ -34,6 +34,37 @@ export const ProjectDetailPage: React.FC = () => {
     setLightboxOpen(true);
   };
 
+  const filteredImages = project.images
+    .map((img, idx) => ({ img, idx }))
+    .filter(
+      ({ img }) =>
+        !(
+          project.images.length > 1 &&
+          (img.id === project.coverImage.id || img.src === project.coverImage.src)
+        )
+    );
+
+  const sequenceItems: Array<{ img: typeof project.coverImage; idx: number; isLandscape: boolean; isSoloPortrait: boolean }> = [];
+  let portraitCol = 0;
+  for (let i = 0; i < filteredImages.length; i += 1) {
+    const { img, idx } = filteredImages[i];
+    const isLandscape = img.width > img.height;
+    let isSoloPortrait = false;
+    if (isLandscape) {
+      portraitCol = 0;
+    } else if (portraitCol === 0) {
+      const nextItem = filteredImages[i + 1];
+      if (!nextItem || nextItem.img.width > nextItem.img.height) {
+        isSoloPortrait = true;
+      } else {
+        portraitCol = 1;
+      }
+    } else {
+      portraitCol = 0;
+    }
+    sequenceItems.push({ img, idx, isLandscape, isSoloPortrait });
+  }
+
   return (
     <article className="section-py" style={{ minHeight: '80vh' }}>
       <div className="container">
@@ -130,18 +161,23 @@ export const ProjectDetailPage: React.FC = () => {
         {/* Narrative Photo Sequence (Preserving Natural Aspect Ratios) */}
         <section aria-label="Project photograph sequence">
           <div className="project-gallery-sequence">
-            {project.images.map((img, idx) => {
-              const isDuplicateCover =
-                project.images.length > 1 &&
-                (img.id === project.coverImage.id || img.src === project.coverImage.src);
-              if (isDuplicateCover) return null;
+            {sequenceItems.map(({ img, idx, isLandscape, isSoloPortrait }) => {
+              const orientationClass = isLandscape
+                ? 'gallery-item--landscape'
+                : isSoloPortrait
+                  ? 'gallery-item--portrait gallery-item--solo-portrait'
+                  : 'gallery-item--portrait';
 
-              const isLandscape = img.width > img.height;
+              const imageSizes = isLandscape
+                ? '(min-width: 1280px) 1200px, 94vw'
+                : isSoloPortrait
+                  ? '(min-width: 768px) 680px, 94vw'
+                  : '(min-width: 768px) 580px, 94vw';
 
               return (
                 <figure
                   key={img.id}
-                  className={`gallery-item ${isLandscape ? 'gallery-item--landscape' : 'gallery-item--portrait'}`}
+                  className={`gallery-item ${orientationClass}`}
                   onClick={(e) => handleOpenLightbox(idx, e)}
                   tabIndex={0}
                   role="button"
@@ -155,7 +191,7 @@ export const ProjectDetailPage: React.FC = () => {
                 >
                   <ResponsivePhoto
                     image={img}
-                    sizes={isLandscape ? '(min-width: 1280px) 1200px, 94vw' : '(min-width: 768px) 580px, 94vw'}
+                    sizes={imageSizes}
                     loading="lazy"
                     includeDimensions
                   />

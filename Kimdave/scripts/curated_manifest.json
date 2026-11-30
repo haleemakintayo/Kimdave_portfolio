@@ -308,6 +308,215 @@
           "marker": "gallery-monochrome"
         }
       ]
+    },
+    {
+      "projectSlug": "oou-35th-convocation",
+      "title": "OOU 35th Convocation",
+      "items": [
+        {
+          "id": "oou35-01",
+          "slug": "oou35-01-img-0597",
+          "curatedSubdir": "01-procession",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0597.jpg",
+          "marker": "cover-portrait"
+        },
+        {
+          "id": "oou35-02",
+          "slug": "oou35-02-img-2825",
+          "curatedSubdir": "01-procession",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_2825.jpg",
+          "marker": "procession"
+        },
+        {
+          "id": "oou35-03",
+          "slug": "oou35-03-img-0611",
+          "curatedSubdir": "01-procession",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0611.jpg",
+          "marker": "procession"
+        },
+        {
+          "id": "oou35-04",
+          "slug": "oou35-04-img-0619",
+          "curatedSubdir": "01-procession",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0619.jpg",
+          "marker": "procession"
+        },
+        {
+          "id": "oou35-05",
+          "slug": "oou35-05-img-0636",
+          "curatedSubdir": "01-procession",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0636.jpg",
+          "marker": "procession"
+        },
+        {
+          "id": "oou35-06",
+          "slug": "oou35-06-img-0833",
+          "curatedSubdir": "01-procession",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0833.jpg",
+          "marker": "procession"
+        },
+        {
+          "id": "oou35-07",
+          "slug": "oou35-07-img-0747",
+          "curatedSubdir": "01-procession",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0747.jpg",
+          "marker": "procession"
+        },
+        {
+          "id": "oou35-08",
+          "slug": "oou35-08-img-0629",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0629.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-09",
+          "slug": "oou35-09-img-0630",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0630.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-10",
+          "slug": "oou35-10-img-0642",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0642.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-11",
+          "slug": "oou35-11-img-0694",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0694.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-12",
+          "slug": "oou35-12-img-2731",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_2731.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-13",
+          "slug": "oou35-13-img-0734",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0734.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-14",
+          "slug": "oou35-14-img-0735",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0735.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-15",
+          "slug": "oou35-15-img-0728",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0728.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-16",
+          "slug": "oou35-16-img-0755",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0755.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-17",
+          "slug": "oou35-17-img-2704",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_2704.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-18",
+          "slug": "oou35-18-img-2705",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_2705.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-19",
+          "slug": "oou35-19-img-2729",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_2729.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-20",
+          "slug": "oou35-20-img-0774",
+          "curatedSubdir": "02-ceremony",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0774.jpg",
+          "marker": "ceremony"
+        },
+        {
+          "id": "oou35-21",
+          "slug": "oou35-21-img-0650",
+          "curatedSubdir": "03-graduates-and-hall",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0650.jpg",
+          "marker": "graduates"
+        },
+        {
+          "id": "oou35-22",
+          "slug": "oou35-22-img-0673",
+          "curatedSubdir": "03-graduates-and-hall",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0673.jpg",
+          "marker": "graduates"
+        },
+        {
+          "id": "oou35-23",
+          "slug": "oou35-23-img-0724",
+          "curatedSubdir": "03-graduates-and-hall",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0724.jpg",
+          "marker": "graduates"
+        },
+        {
+          "id": "oou35-24",
+          "slug": "oou35-24-img-0685",
+          "curatedSubdir": "03-graduates-and-hall",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0685.jpg",
+          "marker": "graduates"
+        },
+        {
+          "id": "oou35-25",
+          "slug": "oou35-25-img-0858",
+          "curatedSubdir": "03-graduates-and-hall",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0858.jpg",
+          "marker": "graduates"
+        },
+        {
+          "id": "oou35-26",
+          "slug": "oou35-26-img-0809",
+          "curatedSubdir": "03-graduates-and-hall",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0809.jpg",
+          "marker": "graduates"
+        },
+        {
+          "id": "oou35-27",
+          "slug": "oou35-27-img-0670-2",
+          "curatedSubdir": "03-graduates-and-hall",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0670-2.jpg",
+          "marker": "graduates"
+        },
+        {
+          "id": "oou35-28",
+          "slug": "oou35-28-img-0888",
+          "curatedSubdir": "03-graduates-and-hall",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0888.jpg",
+          "marker": "graduates"
+        },
+        {
+          "id": "oou35-29",
+          "slug": "oou35-29-img-0928",
+          "curatedSubdir": "03-graduates-and-hall",
+          "sourceRelPath": "OOU 35 CONVO 1\\IMG_0928.jpg",
+          "marker": "graduates"
+        }
+      ]
     }
   ]
 }

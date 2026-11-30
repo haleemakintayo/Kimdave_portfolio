@@ -10,8 +10,8 @@ export const siteSettings: SiteSettings = {
   whatsappNumber: '2348000000000',
   whatsappFormatted: '+234 800 000 0000',
   whatsappPrefillText: 'Hello Kim Dave, I am interested in inquiring about a photoshoot session.',
-  instagramHandle: '@kimdavephoto',
-  instagramUrl: 'https://instagram.com',
+  instagramHandle: '@kim.dave_photography',
+  instagramUrl: 'https://www.instagram.com/kim.dave_photography/',
   responseExpectation: 'Within 24–48 hours',
   availabilityDisclaimer: 'All shoot requests are subject to manual availability, scope, and date confirmation.',
 };

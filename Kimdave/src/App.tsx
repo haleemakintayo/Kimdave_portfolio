@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeProvider';
+import { SplashScreen } from './components/ui/SplashScreen';
 import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
 import { WorkPage } from './pages/WorkPage';
@@ -23,6 +24,7 @@ function ScrollToTop() {
 export function App() {
   return (
     <ThemeProvider>
+      <SplashScreen />
       <BrowserRouter>
         <ScrollToTop />
         <Routes>

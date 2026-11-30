@@ -84,6 +84,157 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'proj-9',
+    slug: 'oou-35th-convocation',
+    title: 'OOU 35th Convocation: Ceremony & Quiet Pride',
+    category: 'Events',
+    summary:
+      'A documentary account of Olabisi Onabanjo University’s 35th Convocation in Ago-Iwoye—moving from the morning procession and the weight of the mace to stage speeches, live violin interludes, and the quiet relief across a hall full of graduates.',
+    featured: true,
+    published: true,
+    coverImage: toProjectImage('oou35-01', {
+      alt: 'Graduate seated in royal blue academic gown, crimson hood, and mortarboard with red tassel looking attentively toward the stage',
+      focalPoint: '50% 25%',
+      isCover: true,
+    }),
+    details: {
+      date: 'February 2026',
+      location: 'Olabisi Onabanjo University, Ago-Iwoye, Ogun State',
+      client: 'Olabisi Onabanjo University (35th Convocation)',
+      credits: ['Events Coverage: Kim Dave Photography'],
+    },
+    images: [
+      toProjectImage('oou35-01', {
+        alt: 'Graduate seated in royal blue academic gown, crimson hood, and mortarboard with red tassel looking attentively toward the stage',
+        caption: 'Settling into the hall before the formal proceedings get underway.',
+        focalPoint: '50% 25%',
+        isCover: true,
+      }),
+      toProjectImage('oou35-02', {
+        alt: 'Full-length black-and-white outdoor portrait of a smiling professor in academic regalia outside a university building',
+        caption: 'Warm humour outdoors in academic robes ahead of the procession.',
+        focalPoint: '50% 20%',
+      }),
+      toProjectImage('oou35-03', {
+        alt: 'Monochrome profile of a uniformed ceremonial guard standing at attention inside the convocation venue',
+        caption: 'Uniformed ceremonial guard holding position near the entrance aisle.',
+      }),
+      toProjectImage('oou35-04', {
+        alt: 'Tighter monochrome study of the ceremonial officer waiting at attention as guests pass behind',
+        caption: 'Focused posture amidst the final movements before the procession.',
+      }),
+      toProjectImage('oou35-05', {
+        alt: 'Black-and-white photograph of the mace bearer walking the ceremonial mace onto the podium with faculty lined behind',
+        caption: 'Bearing the university mace onto the main stage as faculty assemble.',
+      }),
+      toProjectImage('oou35-06', {
+        alt: 'Close-up of the ornate gold university mace resting atop the draped podium beside the OOU crest',
+        caption: 'The gilded mace in place at the centre of the convocation stage.',
+      }),
+      toProjectImage('oou35-07', {
+        alt: 'Minimal monochrome still life of the silver ceremonial mace isolated against deep shadow',
+        caption: 'Craft and weight isolated in quiet monochrome contrast.',
+      }),
+      toProjectImage('oou35-08', {
+        alt: 'Principal officers and academic leaders seated across the podium in emerald and purple ceremonial gowns',
+        caption: 'Academic leadership seated along the dais beneath the 35th Convocation banner.',
+      }),
+      toProjectImage('oou35-09', {
+        alt: 'Monochrome portrait of a senior university official standing with hand placed over heart during the anthem',
+        caption: 'A still moment on stage with hand over heart for the opening anthem.',
+        focalPoint: '50% 20%',
+      }),
+      toProjectImage('oou35-10', {
+        alt: 'Senior university orator speaking from the lectern in blue and silver-trimmed ceremonial robes',
+        caption: 'Opening remarks from the lectern under the hall lights.',
+        focalPoint: '50% 20%',
+      }),
+      toProjectImage('oou35-11', {
+        alt: 'Close view of the speaker reading from notes at the podium in front of the Olabisi Onabanjo University backdrop',
+        caption: 'Addressing graduating students, families, and faculty from the dais.',
+        focalPoint: '50% 22%',
+      }),
+      toProjectImage('oou35-12', {
+        alt: 'Wide panoramic view of the convocation stage showing the speaker at the central lectern flanked by seated dignitaries',
+        caption: 'Full view of the auditorium stage as the convocation address unfolds.',
+      }),
+      toProjectImage('oou35-13', {
+        alt: 'University leader smiling beside a younger dignitary on stage in front of the 35th Convocation backdrop',
+        caption: 'An unguarded laugh shared mid-programme on the main stage.',
+      }),
+      toProjectImage('oou35-14', {
+        alt: 'Honoured guest speaking at the podium wearing silver-framed glasses and embroidered blue academic robes',
+        caption: 'Sharing reflections with the graduating class from the central lectern.',
+        focalPoint: '50% 22%',
+      }),
+      toProjectImage('oou35-15', {
+        alt: 'Two university figures smiling together in front of the 35th Convocation stage screen',
+        caption: 'A brief pause for camaraderie between conferment segments.',
+      }),
+      toProjectImage('oou35-16', {
+        alt: 'Smiling graduate exchanging a warm word with a senior university official near the ceremonial mace',
+        caption: 'Recognition on stage beside the mace during the degree presentation.',
+      }),
+      toProjectImage('oou35-17', {
+        alt: 'Monochrome angle of a keynote speaker framed behind the OOU crest at the podium',
+        caption: 'Measured delivery caught from beside the stage steps.',
+      }),
+      toProjectImage('oou35-18', {
+        alt: 'Side-stage perspective under deep blue hall lighting showing a young speaker addressing the auditorium',
+        caption: 'Fresh perspective at the lectern beneath cool indigo stage wash.',
+      }),
+      toProjectImage('oou35-19', {
+        alt: 'Low-angle black-and-white frame of an orator gesturing mid-speech toward the auditorium',
+        caption: 'Emphasis and cadence in monochrome from below the platform.',
+      }),
+      toProjectImage('oou35-20', {
+        alt: 'Warm black-and-white portrait of a smiling scholar in full academic regalia isolated against a dark background',
+        caption: 'Easy dignity in academic robes after stepping back from the podium.',
+        focalPoint: '50% 20%',
+      }),
+      toProjectImage('oou35-21', {
+        alt: 'Graduate in soft peach hijab and blue gown looking toward the stage with hands folded quietly',
+        caption: 'Quiet anticipation in the front rows as names begin to carry through the hall.',
+        focalPoint: '50% 22%',
+      }),
+      toProjectImage('oou35-22', {
+        alt: 'Male graduate seated in auditorium chairs wearing mortarboard and blue-and-magenta hood looking thoughtfully toward camera',
+        caption: 'Years of early mornings and late revisions resting gently in a single glance.',
+        focalPoint: '50% 25%',
+      }),
+      toProjectImage('oou35-23', {
+        alt: 'Smiling graduate in purple-lined hood sitting happily between classmates in the auditorium',
+        caption: 'Clear relief and happiness among classmates waiting for their turn.',
+        focalPoint: '50% 25%',
+      }),
+      toProjectImage('oou35-24', {
+        alt: 'Row of graduates in blue academic gowns seated together in attentive focus during the ceremony',
+        caption: 'Rows of classmates sharing the afternoon shoulder to shoulder.',
+      }),
+      toProjectImage('oou35-25', {
+        alt: 'Black-and-white close-up of a young woman playing the violin intently during a musical interlude',
+        caption: 'A live string interlude softening the pace of the afternoon programme.',
+        focalPoint: '50% 25%',
+      }),
+      toProjectImage('oou35-26', {
+        alt: 'Guest holding up a smartphone in the darkened hall to record the convocation podium on screen',
+        caption: 'Saving the moment on a phone screen from deep inside the auditorium.',
+      }),
+      toProjectImage('oou35-27', {
+        alt: 'Two smiling media crew friends in headphones posing happily backstage during the ceremony',
+        caption: 'Off-stage smiles from the crew keeping sound and coverage moving.',
+      }),
+      toProjectImage('oou35-28', {
+        alt: 'Rows of graduating students clapping warmly in their blue robes and caps across the sunlit auditorium',
+        caption: 'Warm applause rippling across the hall as cohorts are called.',
+      }),
+      toProjectImage('oou35-29', {
+        alt: 'Wide black-and-white overview from the side aisle across rows of seated graduates under the auditorium ceiling',
+        caption: 'The full sweep of the graduating hall before everyone spills back onto campus.',
+      }),
+    ],
+  },
+  {
     id: 'proj-7',
     slug: 'timeless-celebrations-wedding-stories',
     title: 'Timeless Celebrations: Selected Wedding Stories',
