@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Calendar, MapPin, User, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, MapPin, User, Sparkles, MessageCircle } from 'lucide-react';
 import { projects } from '../data/projects';
+import { siteSettings } from '../data/siteSettings';
 import { Lightbox } from '../components/ui/Lightbox';
 import { ResponsivePhoto } from '../components/ui/ResponsivePhoto';
 import { ProjectCard } from '../components/work/ProjectCard';
@@ -225,10 +226,26 @@ export const ProjectDetailPage: React.FC = () => {
           <p style={{ color: 'var(--text-secondary)', maxWidth: '540px', margin: '0 auto 1.75rem', lineHeight: '1.6' }}>
             Let’s discuss your upcoming milestone, editorial brief, or celebration. Dates are confirmed individually.
           </p>
-          <Link to={`/enquire?service=${project.category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')}`} className="btn btn-primary">
-            <span>Enquire About a Shoot</span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', justifyContent: 'center' }}>
+            <Link
+              to={`/enquire?service=${encodeURIComponent(project.category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-'))}&ref=${encodeURIComponent(project.title)}`}
+              className="btn btn-primary"
+            >
+              <span>Build a 30-Second Brief</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <a
+              href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(
+                `Hi Kim Dave, I loved your "${project.title}" series and would like to check availability for a similar shoot.`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp"
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              <span>WhatsApp About This Style</span>
+            </a>
+          </div>
         </section>
 
         {/* Related Projects */}

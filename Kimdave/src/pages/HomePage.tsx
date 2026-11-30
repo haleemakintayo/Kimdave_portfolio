@@ -230,24 +230,28 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Testimonials */}
-          <div style={{ marginTop: '5rem' }}>
-            <div className="section-header">
-              <span className="section-label">Client Stories</span>
-              <h3 className="section-title" style={{ fontSize: '2rem' }}>Words from Past Shoots</h3>
+          {/* Testimonials (rendered only when verified client quotes are approved) */}
+          {testimonials.some((test) => test.permissionApproved) && (
+            <div style={{ marginTop: '5rem' }}>
+              <div className="section-header">
+                <span className="section-label">Client Stories</span>
+                <h3 className="section-title" style={{ fontSize: '2rem' }}>Words from Past Shoots</h3>
+              </div>
+              <div className="testimonials-grid">
+                {testimonials
+                  .filter((test) => test.permissionApproved)
+                  .map((test) => (
+                    <div key={test.id} className="testimonial-card">
+                      <p className="testimonial-quote">“{test.quote}”</p>
+                      <div className="testimonial-author">
+                        <span className="testimonial-name">{test.clientName}</span>
+                        <span className="testimonial-type">{test.shootType}</span>
+                      </div>
+                    </div>
+                  ))}
+              </div>
             </div>
-            <div className="testimonials-grid">
-              {testimonials.map((test) => (
-                <div key={test.id} className="testimonial-card">
-                  <p className="testimonial-quote">“{test.quote}”</p>
-                  <div className="testimonial-author">
-                    <span className="testimonial-name">{test.clientName}</span>
-                    <span className="testimonial-type">{test.shootType}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -272,12 +276,29 @@ export const HomePage: React.FC = () => {
           <h2 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', marginBottom: '1.25rem' }}>
             Ready to create something memorable?
           </h2>
-          <p style={{ color: 'var(--text-light-secondary)', fontSize: '1.15rem', marginBottom: '2.5rem', lineHeight: '1.6' }}>
-            Accepting commissions for editorial portraits, birthday celebrations, weddings, and commercial campaigns in Lagos and worldwide.
+          <p style={{ color: 'var(--text-light-secondary)', fontSize: '1.15rem', marginBottom: '2rem', lineHeight: '1.6' }}>
+            Accepting commissions for editorial portraits, birthday celebrations, corporate events, weddings, and concerts in Lagos and worldwide.
           </p>
+          <div className="home-quick-pills" aria-label="Quick-start shoot brief by category">
+            {[
+              { label: 'Weddings', service: 'weddings' },
+              { label: 'Events & Convocation', service: 'events' },
+              { label: 'Portraits', service: 'portraits' },
+              { label: 'Birthdays & Milestones', service: 'birthday-milestones' },
+              { label: 'Corporate & Brand', service: 'corporate' },
+            ].map((item) => (
+              <Link
+                key={item.service}
+                to={`/enquire?service=${item.service}`}
+                className="home-quick-pill"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
             <Link to="/enquire" className="btn btn-light">
-              <span>Submit Shoot Enquiry</span>
+              <span>Build a 30-Second Brief</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <a

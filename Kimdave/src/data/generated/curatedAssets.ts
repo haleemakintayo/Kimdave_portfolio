@@ -278,6 +278,118 @@ import oou35_29_img_0928_w800 from '../../assets/projects/oou-35th-convocation/o
 import oou35_29_img_0928_w1600 from '../../assets/projects/oou-35th-convocation/oou35-29-img-0928-1600.webp';
 import oou35_29_img_0928_j800 from '../../assets/projects/oou-35th-convocation/oou35-29-img-0928-800.jpg';
 import oou35_29_img_0928_j1600 from '../../assets/projects/oou-35th-convocation/oou35-29-img-0928-1600.jpg';
+import nam26_01_122a8312_w800 from '../../assets/projects/first-light-naming-ceremony/nam26-01-122a8312-800.webp';
+import nam26_01_122a8312_w1600 from '../../assets/projects/first-light-naming-ceremony/nam26-01-122a8312-1600.webp';
+import nam26_01_122a8312_j800 from '../../assets/projects/first-light-naming-ceremony/nam26-01-122a8312-800.jpg';
+import nam26_01_122a8312_j1600 from '../../assets/projects/first-light-naming-ceremony/nam26-01-122a8312-1600.jpg';
+import nam26_02_122a8318_w800 from '../../assets/projects/first-light-naming-ceremony/nam26-02-122a8318-800.webp';
+import nam26_02_122a8318_w1600 from '../../assets/projects/first-light-naming-ceremony/nam26-02-122a8318-1600.webp';
+import nam26_02_122a8318_j800 from '../../assets/projects/first-light-naming-ceremony/nam26-02-122a8318-800.jpg';
+import nam26_02_122a8318_j1600 from '../../assets/projects/first-light-naming-ceremony/nam26-02-122a8318-1600.jpg';
+import nam26_03_122a8386_w800 from '../../assets/projects/first-light-naming-ceremony/nam26-03-122a8386-800.webp';
+import nam26_03_122a8386_w1600 from '../../assets/projects/first-light-naming-ceremony/nam26-03-122a8386-1600.webp';
+import nam26_03_122a8386_j800 from '../../assets/projects/first-light-naming-ceremony/nam26-03-122a8386-800.jpg';
+import nam26_03_122a8386_j1600 from '../../assets/projects/first-light-naming-ceremony/nam26-03-122a8386-1600.jpg';
+import nam26_04_122a8387_w800 from '../../assets/projects/first-light-naming-ceremony/nam26-04-122a8387-800.webp';
+import nam26_04_122a8387_w1600 from '../../assets/projects/first-light-naming-ceremony/nam26-04-122a8387-1600.webp';
+import nam26_04_122a8387_j800 from '../../assets/projects/first-light-naming-ceremony/nam26-04-122a8387-800.jpg';
+import nam26_04_122a8387_j1600 from '../../assets/projects/first-light-naming-ceremony/nam26-04-122a8387-1600.jpg';
+import nam26_05_122a8390_w800 from '../../assets/projects/first-light-naming-ceremony/nam26-05-122a8390-800.webp';
+import nam26_05_122a8390_w1600 from '../../assets/projects/first-light-naming-ceremony/nam26-05-122a8390-1600.webp';
+import nam26_05_122a8390_j800 from '../../assets/projects/first-light-naming-ceremony/nam26-05-122a8390-800.jpg';
+import nam26_05_122a8390_j1600 from '../../assets/projects/first-light-naming-ceremony/nam26-05-122a8390-1600.jpg';
+import nam26_06_122a8396_w800 from '../../assets/projects/first-light-naming-ceremony/nam26-06-122a8396-800.webp';
+import nam26_06_122a8396_w1600 from '../../assets/projects/first-light-naming-ceremony/nam26-06-122a8396-1600.webp';
+import nam26_06_122a8396_j800 from '../../assets/projects/first-light-naming-ceremony/nam26-06-122a8396-800.jpg';
+import nam26_06_122a8396_j1600 from '../../assets/projects/first-light-naming-ceremony/nam26-06-122a8396-1600.jpg';
+import nam26_07_122a8474_w800 from '../../assets/projects/first-light-naming-ceremony/nam26-07-122a8474-800.webp';
+import nam26_07_122a8474_w1600 from '../../assets/projects/first-light-naming-ceremony/nam26-07-122a8474-1600.webp';
+import nam26_07_122a8474_j800 from '../../assets/projects/first-light-naming-ceremony/nam26-07-122a8474-800.jpg';
+import nam26_07_122a8474_j1600 from '../../assets/projects/first-light-naming-ceremony/nam26-07-122a8474-1600.jpg';
+import nam26_08_122a8560_w800 from '../../assets/projects/first-light-naming-ceremony/nam26-08-122a8560-800.webp';
+import nam26_08_122a8560_w1600 from '../../assets/projects/first-light-naming-ceremony/nam26-08-122a8560-1600.webp';
+import nam26_08_122a8560_j800 from '../../assets/projects/first-light-naming-ceremony/nam26-08-122a8560-800.jpg';
+import nam26_08_122a8560_j1600 from '../../assets/projects/first-light-naming-ceremony/nam26-08-122a8560-1600.jpg';
+import bur26_01_kcli0868_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-01-kcli0868-800.webp';
+import bur26_01_kcli0868_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-01-kcli0868-1600.webp';
+import bur26_01_kcli0868_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-01-kcli0868-800.jpg';
+import bur26_01_kcli0868_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-01-kcli0868-1600.jpg';
+import bur26_02_kcli0874_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-02-kcli0874-800.webp';
+import bur26_02_kcli0874_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-02-kcli0874-1600.webp';
+import bur26_02_kcli0874_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-02-kcli0874-800.jpg';
+import bur26_02_kcli0874_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-02-kcli0874-1600.jpg';
+import bur26_03_kcli0884_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-03-kcli0884-800.webp';
+import bur26_03_kcli0884_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-03-kcli0884-1600.webp';
+import bur26_03_kcli0884_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-03-kcli0884-800.jpg';
+import bur26_03_kcli0884_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-03-kcli0884-1600.jpg';
+import bur26_04_kcli0909_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-04-kcli0909-800.webp';
+import bur26_04_kcli0909_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-04-kcli0909-1600.webp';
+import bur26_04_kcli0909_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-04-kcli0909-800.jpg';
+import bur26_04_kcli0909_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-04-kcli0909-1600.jpg';
+import bur26_05_kcli0926_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-05-kcli0926-800.webp';
+import bur26_05_kcli0926_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-05-kcli0926-1600.webp';
+import bur26_05_kcli0926_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-05-kcli0926-800.jpg';
+import bur26_05_kcli0926_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-05-kcli0926-1600.jpg';
+import bur26_06_kcli0991_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-06-kcli0991-800.webp';
+import bur26_06_kcli0991_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-06-kcli0991-1600.webp';
+import bur26_06_kcli0991_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-06-kcli0991-800.jpg';
+import bur26_06_kcli0991_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-06-kcli0991-1600.jpg';
+import bur26_07_kcli0995_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-07-kcli0995-800.webp';
+import bur26_07_kcli0995_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-07-kcli0995-1600.webp';
+import bur26_07_kcli0995_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-07-kcli0995-800.jpg';
+import bur26_07_kcli0995_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-07-kcli0995-1600.jpg';
+import bur26_08_kcli1061_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-08-kcli1061-800.webp';
+import bur26_08_kcli1061_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-08-kcli1061-1600.webp';
+import bur26_08_kcli1061_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-08-kcli1061-800.jpg';
+import bur26_08_kcli1061_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-08-kcli1061-1600.jpg';
+import bur26_09_kcli1104_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-09-kcli1104-800.webp';
+import bur26_09_kcli1104_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-09-kcli1104-1600.webp';
+import bur26_09_kcli1104_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-09-kcli1104-800.jpg';
+import bur26_09_kcli1104_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-09-kcli1104-1600.jpg';
+import bur26_10_kcli1144_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-10-kcli1144-800.webp';
+import bur26_10_kcli1144_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-10-kcli1144-1600.webp';
+import bur26_10_kcli1144_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-10-kcli1144-800.jpg';
+import bur26_10_kcli1144_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-10-kcli1144-1600.jpg';
+import bur26_11_kcli1293_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-11-kcli1293-800.webp';
+import bur26_11_kcli1293_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-11-kcli1293-1600.webp';
+import bur26_11_kcli1293_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-11-kcli1293-800.jpg';
+import bur26_11_kcli1293_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-11-kcli1293-1600.jpg';
+import bur26_12_kcli1473_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-12-kcli1473-800.webp';
+import bur26_12_kcli1473_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-12-kcli1473-1600.webp';
+import bur26_12_kcli1473_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-12-kcli1473-800.jpg';
+import bur26_12_kcli1473_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-12-kcli1473-1600.jpg';
+import bur26_13_kcli1507_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-13-kcli1507-800.webp';
+import bur26_13_kcli1507_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-13-kcli1507-1600.webp';
+import bur26_13_kcli1507_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-13-kcli1507-800.jpg';
+import bur26_13_kcli1507_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-13-kcli1507-1600.jpg';
+import bur26_14_kcli1536_w800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-14-kcli1536-800.webp';
+import bur26_14_kcli1536_w1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-14-kcli1536-1600.webp';
+import bur26_14_kcli1536_j800 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-14-kcli1536-800.jpg';
+import bur26_14_kcli1536_j1600 from '../../assets/projects/grace-and-remembrance-celebration-of-life/bur26-14-kcli1536-1600.jpg';
+import con24_01_img_5786_w800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-01-img-5786-800.webp';
+import con24_01_img_5786_w1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-01-img-5786-1600.webp';
+import con24_01_img_5786_j800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-01-img-5786-800.jpg';
+import con24_01_img_5786_j1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-01-img-5786-1600.jpg';
+import con24_02_img_5787_w800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-02-img-5787-800.webp';
+import con24_02_img_5787_w1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-02-img-5787-1600.webp';
+import con24_02_img_5787_j800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-02-img-5787-800.jpg';
+import con24_02_img_5787_j1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-02-img-5787-1600.jpg';
+import con24_03_img_5837_w800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-03-img-5837-800.webp';
+import con24_03_img_5837_w1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-03-img-5837-1600.webp';
+import con24_03_img_5837_j800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-03-img-5837-800.jpg';
+import con24_03_img_5837_j1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-03-img-5837-1600.jpg';
+import con24_04_img_5852_w800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-04-img-5852-800.webp';
+import con24_04_img_5852_w1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-04-img-5852-1600.webp';
+import con24_04_img_5852_j800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-04-img-5852-800.jpg';
+import con24_04_img_5852_j1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-04-img-5852-1600.jpg';
+import con24_05_img_5964_w800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-05-img-5964-800.webp';
+import con24_05_img_5964_w1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-05-img-5964-1600.webp';
+import con24_05_img_5964_j800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-05-img-5964-800.jpg';
+import con24_05_img_5964_j1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-05-img-5964-1600.jpg';
+import con24_06_img_5966_w800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-06-img-5966-800.webp';
+import con24_06_img_5966_w1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-06-img-5966-1600.webp';
+import con24_06_img_5966_j800 from '../../assets/projects/sacred-sound-live-worship-concert/con24-06-img-5966-800.jpg';
+import con24_06_img_5966_j1600 from '../../assets/projects/sacred-sound-live-worship-concert/con24-06-img-5966-1600.jpg';
 
 export interface CuratedAssetRecord {
   readonly id: string;
@@ -1050,6 +1162,314 @@ export const curatedAssets = {
     webp1600: oou35_29_img_0928_w1600,
     jpg800: oou35_29_img_0928_j800,
     jpg1600: oou35_29_img_0928_j1600,
+  },
+  'nam26-01': {
+    id: 'nam26-01',
+    projectSlug: 'first-light-naming-ceremony',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: nam26_01_122a8312_w800,
+    webp1600: nam26_01_122a8312_w1600,
+    jpg800: nam26_01_122a8312_j800,
+    jpg1600: nam26_01_122a8312_j1600,
+  },
+  'nam26-02': {
+    id: 'nam26-02',
+    projectSlug: 'first-light-naming-ceremony',
+    width: 1600,
+    height: 1143,
+    orientation: 'landscape',
+    webp800: nam26_02_122a8318_w800,
+    webp1600: nam26_02_122a8318_w1600,
+    jpg800: nam26_02_122a8318_j800,
+    jpg1600: nam26_02_122a8318_j1600,
+  },
+  'nam26-03': {
+    id: 'nam26-03',
+    projectSlug: 'first-light-naming-ceremony',
+    width: 1600,
+    height: 1600,
+    orientation: 'portrait',
+    webp800: nam26_03_122a8386_w800,
+    webp1600: nam26_03_122a8386_w1600,
+    jpg800: nam26_03_122a8386_j800,
+    jpg1600: nam26_03_122a8386_j1600,
+  },
+  'nam26-04': {
+    id: 'nam26-04',
+    projectSlug: 'first-light-naming-ceremony',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: nam26_04_122a8387_w800,
+    webp1600: nam26_04_122a8387_w1600,
+    jpg800: nam26_04_122a8387_j800,
+    jpg1600: nam26_04_122a8387_j1600,
+  },
+  'nam26-05': {
+    id: 'nam26-05',
+    projectSlug: 'first-light-naming-ceremony',
+    width: 1600,
+    height: 1280,
+    orientation: 'landscape',
+    webp800: nam26_05_122a8390_w800,
+    webp1600: nam26_05_122a8390_w1600,
+    jpg800: nam26_05_122a8390_j800,
+    jpg1600: nam26_05_122a8390_j1600,
+  },
+  'nam26-06': {
+    id: 'nam26-06',
+    projectSlug: 'first-light-naming-ceremony',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: nam26_06_122a8396_w800,
+    webp1600: nam26_06_122a8396_w1600,
+    jpg800: nam26_06_122a8396_j800,
+    jpg1600: nam26_06_122a8396_j1600,
+  },
+  'nam26-07': {
+    id: 'nam26-07',
+    projectSlug: 'first-light-naming-ceremony',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: nam26_07_122a8474_w800,
+    webp1600: nam26_07_122a8474_w1600,
+    jpg800: nam26_07_122a8474_j800,
+    jpg1600: nam26_07_122a8474_j1600,
+  },
+  'nam26-08': {
+    id: 'nam26-08',
+    projectSlug: 'first-light-naming-ceremony',
+    width: 1600,
+    height: 2400,
+    orientation: 'portrait',
+    webp800: nam26_08_122a8560_w800,
+    webp1600: nam26_08_122a8560_w1600,
+    jpg800: nam26_08_122a8560_j800,
+    jpg1600: nam26_08_122a8560_j1600,
+  },
+  'bur26-01': {
+    id: 'bur26-01',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: bur26_01_kcli0868_w800,
+    webp1600: bur26_01_kcli0868_w1600,
+    jpg800: bur26_01_kcli0868_j800,
+    jpg1600: bur26_01_kcli0868_j1600,
+  },
+  'bur26-02': {
+    id: 'bur26-02',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: bur26_02_kcli0874_w800,
+    webp1600: bur26_02_kcli0874_w1600,
+    jpg800: bur26_02_kcli0874_j800,
+    jpg1600: bur26_02_kcli0874_j1600,
+  },
+  'bur26-03': {
+    id: 'bur26-03',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1027,
+    orientation: 'landscape',
+    webp800: bur26_03_kcli0884_w800,
+    webp1600: bur26_03_kcli0884_w1600,
+    jpg800: bur26_03_kcli0884_j800,
+    jpg1600: bur26_03_kcli0884_j1600,
+  },
+  'bur26-04': {
+    id: 'bur26-04',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: bur26_04_kcli0909_w800,
+    webp1600: bur26_04_kcli0909_w1600,
+    jpg800: bur26_04_kcli0909_j800,
+    jpg1600: bur26_04_kcli0909_j1600,
+  },
+  'bur26-05': {
+    id: 'bur26-05',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 2695,
+    orientation: 'portrait',
+    webp800: bur26_05_kcli0926_w800,
+    webp1600: bur26_05_kcli0926_w1600,
+    jpg800: bur26_05_kcli0926_j800,
+    jpg1600: bur26_05_kcli0926_j1600,
+  },
+  'bur26-06': {
+    id: 'bur26-06',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: bur26_06_kcli0991_w800,
+    webp1600: bur26_06_kcli0991_w1600,
+    jpg800: bur26_06_kcli0991_j800,
+    jpg1600: bur26_06_kcli0991_j1600,
+  },
+  'bur26-07': {
+    id: 'bur26-07',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: bur26_07_kcli0995_w800,
+    webp1600: bur26_07_kcli0995_w1600,
+    jpg800: bur26_07_kcli0995_j800,
+    jpg1600: bur26_07_kcli0995_j1600,
+  },
+  'bur26-08': {
+    id: 'bur26-08',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 2400,
+    orientation: 'portrait',
+    webp800: bur26_08_kcli1061_w800,
+    webp1600: bur26_08_kcli1061_w1600,
+    jpg800: bur26_08_kcli1061_j800,
+    jpg1600: bur26_08_kcli1061_j1600,
+  },
+  'bur26-09': {
+    id: 'bur26-09',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: bur26_09_kcli1104_w800,
+    webp1600: bur26_09_kcli1104_w1600,
+    jpg800: bur26_09_kcli1104_j800,
+    jpg1600: bur26_09_kcli1104_j1600,
+  },
+  'bur26-10': {
+    id: 'bur26-10',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: bur26_10_kcli1144_w800,
+    webp1600: bur26_10_kcli1144_w1600,
+    jpg800: bur26_10_kcli1144_j800,
+    jpg1600: bur26_10_kcli1144_j1600,
+  },
+  'bur26-11': {
+    id: 'bur26-11',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: bur26_11_kcli1293_w800,
+    webp1600: bur26_11_kcli1293_w1600,
+    jpg800: bur26_11_kcli1293_j800,
+    jpg1600: bur26_11_kcli1293_j1600,
+  },
+  'bur26-12': {
+    id: 'bur26-12',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 2400,
+    orientation: 'portrait',
+    webp800: bur26_12_kcli1473_w800,
+    webp1600: bur26_12_kcli1473_w1600,
+    jpg800: bur26_12_kcli1473_j800,
+    jpg1600: bur26_12_kcli1473_j1600,
+  },
+  'bur26-13': {
+    id: 'bur26-13',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: bur26_13_kcli1507_w800,
+    webp1600: bur26_13_kcli1507_w1600,
+    jpg800: bur26_13_kcli1507_j800,
+    jpg1600: bur26_13_kcli1507_j1600,
+  },
+  'bur26-14': {
+    id: 'bur26-14',
+    projectSlug: 'grace-and-remembrance-celebration-of-life',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: bur26_14_kcli1536_w800,
+    webp1600: bur26_14_kcli1536_w1600,
+    jpg800: bur26_14_kcli1536_j800,
+    jpg1600: bur26_14_kcli1536_j1600,
+  },
+  'con24-01': {
+    id: 'con24-01',
+    projectSlug: 'sacred-sound-live-worship-concert',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: con24_01_img_5786_w800,
+    webp1600: con24_01_img_5786_w1600,
+    jpg800: con24_01_img_5786_j800,
+    jpg1600: con24_01_img_5786_j1600,
+  },
+  'con24-02': {
+    id: 'con24-02',
+    projectSlug: 'sacred-sound-live-worship-concert',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: con24_02_img_5787_w800,
+    webp1600: con24_02_img_5787_w1600,
+    jpg800: con24_02_img_5787_j800,
+    jpg1600: con24_02_img_5787_j1600,
+  },
+  'con24-03': {
+    id: 'con24-03',
+    projectSlug: 'sacred-sound-live-worship-concert',
+    width: 1600,
+    height: 2400,
+    orientation: 'portrait',
+    webp800: con24_03_img_5837_w800,
+    webp1600: con24_03_img_5837_w1600,
+    jpg800: con24_03_img_5837_j800,
+    jpg1600: con24_03_img_5837_j1600,
+  },
+  'con24-04': {
+    id: 'con24-04',
+    projectSlug: 'sacred-sound-live-worship-concert',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: con24_04_img_5852_w800,
+    webp1600: con24_04_img_5852_w1600,
+    jpg800: con24_04_img_5852_j800,
+    jpg1600: con24_04_img_5852_j1600,
+  },
+  'con24-05': {
+    id: 'con24-05',
+    projectSlug: 'sacred-sound-live-worship-concert',
+    width: 1600,
+    height: 1067,
+    orientation: 'landscape',
+    webp800: con24_05_img_5964_w800,
+    webp1600: con24_05_img_5964_w1600,
+    jpg800: con24_05_img_5964_j800,
+    jpg1600: con24_05_img_5964_j1600,
+  },
+  'con24-06': {
+    id: 'con24-06',
+    projectSlug: 'sacred-sound-live-worship-concert',
+    width: 1600,
+    height: 2000,
+    orientation: 'portrait',
+    webp800: con24_06_img_5966_w800,
+    webp1600: con24_06_img_5966_w1600,
+    jpg800: con24_06_img_5966_j800,
+    jpg1600: con24_06_img_5966_j1600,
   },
 } as const satisfies Record<string, CuratedAssetRecord>;
 

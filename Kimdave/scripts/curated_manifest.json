@@ -517,6 +517,220 @@
           "marker": "graduates"
         }
       ]
+    },
+    {
+      "projectSlug": "first-light-naming-ceremony",
+      "title": "First Light: Naming Ceremony",
+      "items": [
+        {
+          "id": "nam26-01",
+          "slug": "nam26-01-122a8312",
+          "curatedSubdir": "01-newborn",
+          "sourceRelPath": "EVENT\\NAMING\\122A8312.jpg",
+          "marker": "newborn"
+        },
+        {
+          "id": "nam26-02",
+          "slug": "nam26-02-122a8318",
+          "curatedSubdir": "01-newborn",
+          "sourceRelPath": "EVENT\\NAMING\\122A8318.jpg",
+          "marker": "newborn"
+        },
+        {
+          "id": "nam26-03",
+          "slug": "nam26-03-122a8386",
+          "curatedSubdir": "02-family",
+          "sourceRelPath": "EVENT\\NAMING\\122A8386.jpg",
+          "marker": "family"
+        },
+        {
+          "id": "nam26-04",
+          "slug": "nam26-04-122a8387",
+          "curatedSubdir": "02-family",
+          "sourceRelPath": "EVENT\\NAMING\\122A8387.jpg",
+          "marker": "family"
+        },
+        {
+          "id": "nam26-05",
+          "slug": "nam26-05-122a8390",
+          "curatedSubdir": "02-family",
+          "sourceRelPath": "EVENT\\NAMING\\122A8390.jpg",
+          "marker": "family"
+        },
+        {
+          "id": "nam26-06",
+          "slug": "nam26-06-122a8396",
+          "curatedSubdir": "02-family",
+          "sourceRelPath": "EVENT\\NAMING\\122A8396.jpg",
+          "marker": "cover-family"
+        },
+        {
+          "id": "nam26-07",
+          "slug": "nam26-07-122a8474",
+          "curatedSubdir": "03-blessing",
+          "sourceRelPath": "EVENT\\NAMING\\122A8474.jpg",
+          "marker": "blessing"
+        },
+        {
+          "id": "nam26-08",
+          "slug": "nam26-08-122a8560",
+          "curatedSubdir": "03-blessing",
+          "sourceRelPath": "EVENT\\NAMING\\122A8560.jpg",
+          "marker": "blessing"
+        }
+      ]
+    },
+    {
+      "projectSlug": "grace-and-remembrance-celebration-of-life",
+      "title": "Grace & Remembrance: Celebration of Life",
+      "items": [
+        {
+          "id": "bur26-01",
+          "slug": "bur26-01-kcli0868",
+          "curatedSubdir": "01-sanctuary",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI0868.jpg",
+          "marker": "sanctuary"
+        },
+        {
+          "id": "bur26-02",
+          "slug": "bur26-02-kcli0874",
+          "curatedSubdir": "01-sanctuary",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI0874.jpg",
+          "marker": "sanctuary"
+        },
+        {
+          "id": "bur26-03",
+          "slug": "bur26-03-kcli0884",
+          "curatedSubdir": "01-sanctuary",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI0884.jpg",
+          "marker": "sanctuary"
+        },
+        {
+          "id": "bur26-04",
+          "slug": "bur26-04-kcli0909",
+          "curatedSubdir": "01-sanctuary",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI0909.jpg",
+          "marker": "sanctuary"
+        },
+        {
+          "id": "bur26-05",
+          "slug": "bur26-05-kcli0926",
+          "curatedSubdir": "01-sanctuary",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI0926.jpg",
+          "marker": "sanctuary"
+        },
+        {
+          "id": "bur26-06",
+          "slug": "bur26-06-kcli0991",
+          "curatedSubdir": "02-service",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI0991.jpg",
+          "marker": "service"
+        },
+        {
+          "id": "bur26-07",
+          "slug": "bur26-07-kcli0995",
+          "curatedSubdir": "02-service",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI0995.jpg",
+          "marker": "service"
+        },
+        {
+          "id": "bur26-08",
+          "slug": "bur26-08-kcli1061",
+          "curatedSubdir": "02-service",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI1061.jpg",
+          "marker": "cover-service"
+        },
+        {
+          "id": "bur26-09",
+          "slug": "bur26-09-kcli1104",
+          "curatedSubdir": "02-service",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI1104.jpg",
+          "marker": "service"
+        },
+        {
+          "id": "bur26-10",
+          "slug": "bur26-10-kcli1144",
+          "curatedSubdir": "02-service",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI1144.jpg",
+          "marker": "service"
+        },
+        {
+          "id": "bur26-11",
+          "slug": "bur26-11-kcli1293",
+          "curatedSubdir": "03-farewell",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI1293.jpg",
+          "marker": "farewell"
+        },
+        {
+          "id": "bur26-12",
+          "slug": "bur26-12-kcli1473",
+          "curatedSubdir": "03-farewell",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI1473.jpg",
+          "marker": "farewell"
+        },
+        {
+          "id": "bur26-13",
+          "slug": "bur26-13-kcli1507",
+          "curatedSubdir": "03-farewell",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI1507.jpg",
+          "marker": "farewell"
+        },
+        {
+          "id": "bur26-14",
+          "slug": "bur26-14-kcli1536",
+          "curatedSubdir": "03-farewell",
+          "sourceRelPath": "EVENT\\BURIAL\\KCLI1536.jpg",
+          "marker": "farewell"
+        }
+      ]
+    },
+    {
+      "projectSlug": "sacred-sound-live-worship-concert",
+      "title": "Sacred Sound: Live Worship Night",
+      "items": [
+        {
+          "id": "con24-01",
+          "slug": "con24-01-img-5786",
+          "curatedSubdir": "01-stage",
+          "sourceRelPath": "EVENT\\CONCERT\\IMG_5786.JPG",
+          "marker": "stage"
+        },
+        {
+          "id": "con24-02",
+          "slug": "con24-02-img-5787",
+          "curatedSubdir": "01-stage",
+          "sourceRelPath": "EVENT\\CONCERT\\IMG_5787.JPG",
+          "marker": "stage"
+        },
+        {
+          "id": "con24-03",
+          "slug": "con24-03-img-5837",
+          "curatedSubdir": "01-stage",
+          "sourceRelPath": "EVENT\\CONCERT\\IMG_5837.JPG",
+          "marker": "stage"
+        },
+        {
+          "id": "con24-04",
+          "slug": "con24-04-img-5852",
+          "curatedSubdir": "02-worship",
+          "sourceRelPath": "EVENT\\CONCERT\\IMG_5852.JPG",
+          "marker": "worship"
+        },
+        {
+          "id": "con24-05",
+          "slug": "con24-05-img-5964",
+          "curatedSubdir": "02-worship",
+          "sourceRelPath": "EVENT\\CONCERT\\IMG_5964.JPG",
+          "marker": "worship"
+        },
+        {
+          "id": "con24-06",
+          "slug": "con24-06-img-5966",
+          "curatedSubdir": "02-worship",
+          "sourceRelPath": "EVENT\\CONCERT\\IMG_5966.JPG",
+          "marker": "cover-worship"
+        }
+      ]
     }
   ]
 }

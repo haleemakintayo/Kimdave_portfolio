@@ -10,29 +10,36 @@ interface MobileDrawerProps {
   triggerRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
+const NAV_ITEMS = [
+  { to: '/', label: 'Home' },
+  { to: '/work', label: 'Work' },
+  { to: '/about', label: 'About' },
+  { to: '/enquire', label: 'Enquire' },
+] as const;
+
 export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, triggerRef }) => {
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const prevPathnameRef = useRef<string>('');
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
 
-  // Close on route change
+  // Close ONLY when the route actually changes while the drawer is open
   useEffect(() => {
-    if (isOpen) {
+    if (prevPathnameRef.current && prevPathnameRef.current !== location.pathname && isOpen) {
       onClose();
     }
+    prevPathnameRef.current = location.pathname;
   }, [location.pathname, isOpen, onClose]);
 
-  // Handle escape key and focus trap
+  // Handle escape key, scroll lock, and focus trap
   useEffect(() => {
     if (!isOpen) return;
 
-    // Lock body scroll
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus close button on open
-    setTimeout(() => {
+    const focusTimer = window.setTimeout(() => {
       closeBtnRef.current?.focus();
     }, 50);
 
@@ -55,11 +62,9 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, tri
             e.preventDefault();
             lastElement?.focus();
           }
-        } else {
-          if (document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement?.focus();
-          }
+        } else if (document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement?.focus();
         }
       }
     };
@@ -67,10 +72,20 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, tri
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = originalOverflow;
+      window.clearTimeout(focusTimer);
+      if (originalOverflow) {
+        document.body.style.overflow = originalOverflow;
+      } else {
+        document.body.style.removeProperty('overflow');
+      }
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose, triggerRef]);
+
+  const isActive = (path: string) => {
+    if (path === '/') return location.pathname === '/';
+    return location.pathname.startsWith(path);
+  };
 
   return (
     <div
@@ -120,45 +135,29 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, tri
         </div>
 
         <nav className="drawer-links" aria-label="Mobile Navigation Links">
-          <Link to="/" className="drawer-link" onClick={onClose}>
-            <span>Home</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-          <Link to="/work" className="drawer-link" onClick={onClose}>
-            <span>Work</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-          <Link to="/about" className="drawer-link" onClick={onClose}>
-            <span>About</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-          <Link to="/enquire" className="drawer-link" onClick={onClose}>
-            <span>Enquire</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`drawer-link ${active ? 'drawer-link--active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+                onClick={onClose}
+              >
+                <span className="drawer-link-label">
+                  {active && <span className="drawer-active-dot" aria-hidden="true" />}
+                  <span>{item.label}</span>
+                </span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="drawer-footer">
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={toggleTheme}
-            style={{ width: '100%', marginBottom: '0.25rem' }}
-          >
-            {theme === 'dark' ? (
-              <>
-                <Sun size={16} aria-hidden="true" />
-                <span>Switch to Light Theme</span>
-              </>
-            ) : (
-              <>
-                <Moon size={16} aria-hidden="true" />
-                <span>Switch to Dark Theme</span>
-              </>
-            )}
-          </button>
           <Link to="/enquire" className="btn btn-primary" onClick={onClose}>
-            Book a Shoot
+            Build a 30-Second Brief
           </Link>
           <a
             href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(siteSettings.whatsappPrefillText)}`}

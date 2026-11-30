@@ -23,7 +23,7 @@ export const PrivacyPage: React.FC = () => {
             Privacy Notice
           </h1>
           <p style={{ color: 'var(--text-secondary)' }}>
-            Last updated: October 2026 • {siteSettings.businessName}
+            Last updated: November 2026 • {siteSettings.businessName}
           </p>
         </header>
 
@@ -33,7 +33,7 @@ export const PrivacyPage: React.FC = () => {
               1. Information We Collect
             </h2>
             <p>
-              When you submit a shoot enquiry through this website, we collect your name, email address, optional phone/WhatsApp number, preferred shoot date, location, and the project brief you provide. We do not collect credit card numbers, payment credentials, or personal identity documents on this platform.
+              This portfolio does not store enquiry form submissions in a background database. When you use the 30-second Shoot Brief Builder, your selected shoot type, timing, location, and any optional note are formatted locally in your browser and sent only when you choose to message Kim Dave directly via WhatsApp, Instagram DM, or email. We do not collect credit card numbers, payment credentials, or personal identity documents on this website.
             </p>
           </section>
 

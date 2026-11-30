@@ -7,9 +7,14 @@ import { useTheme } from '../../context/useTheme';
 interface HeaderProps {
   onOpenMobileMenu: () => void;
   isMobileMenuOpen: boolean;
+  menuTriggerRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, isMobileMenuOpen }) => {
+export const Header: React.FC<HeaderProps> = ({
+  onOpenMobileMenu,
+  isMobileMenuOpen,
+  menuTriggerRef,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
@@ -64,10 +69,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, isMobileMenuOp
               )}
             </button>
 
-            <Link to="/enquire" className="btn btn-primary btn-sm mobile-enquire-btn" style={{ display: 'none' }}>
-              Enquire
-            </Link>
             <button
+              ref={menuTriggerRef}
               type="button"
               className="menu-toggle touch-target"
               onClick={onOpenMobileMenu}

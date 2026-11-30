@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { MobileDrawer } from './MobileDrawer';
 import { Footer } from './Footer';
+import { QuickWhatsAppButton } from '../ui/QuickWhatsAppButton';
 
 export const Layout: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -21,6 +22,7 @@ export const Layout: React.FC = () => {
       <Header
         onOpenMobileMenu={handleOpenMobileMenu}
         isMobileMenuOpen={isMobileMenuOpen}
+        menuTriggerRef={menuTriggerRef}
       />
       <MobileDrawer
         isOpen={isMobileMenuOpen}
@@ -31,6 +33,7 @@ export const Layout: React.FC = () => {
         <Outlet />
       </main>
       <Footer />
+      <QuickWhatsAppButton hidden={isMobileMenuOpen} />
     </>
   );
 };

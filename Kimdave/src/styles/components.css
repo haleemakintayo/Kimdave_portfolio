@@ -217,12 +217,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 44px;
   transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.drawer-link-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.drawer-active-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.drawer-link:hover,
+.drawer-link--active {
+  color: var(--accent-gold);
 }
 
 .drawer-link:hover {
   transform: translateX(4px);
-  color: var(--accent-gold);
 }
 
 .drawer-footer {
@@ -1297,8 +1316,9 @@
 
 @media (min-width: 900px) {
   .enquiry-form-layout {
-    grid-template-columns: 1fr 1.25fr;
-    gap: 4.5rem;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 3.5rem;
+    align-items: start;
   }
 }
 
@@ -1611,4 +1631,315 @@
   color: var(--text-secondary);
   padding: 0.85rem 1.1rem;
   font-style: italic;
+}
+
+/* ----------------------------------------------------- */
+/* Frictionless Shoot Brief Builder & Lead Conversion UI */
+/* ----------------------------------------------------- */
+.brief-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding: 2rem 1.5rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 640px) {
+  .brief-builder {
+    padding: 2.5rem;
+  }
+}
+
+.brief-ref-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  align-self: flex-start;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background-color: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.brief-ref-tag svg {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.brief-ref-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.25rem;
+  padding: 0.2rem;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.brief-ref-clear:hover {
+  color: var(--text-primary);
+}
+
+.brief-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.brief-step-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.brief-step-num {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent-gold);
+}
+
+.brief-step-header h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.brief-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.brief-pill {
+  min-height: 44px;
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.brief-pill:hover {
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+}
+
+.brief-pill--active {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.brief-pill--active:hover {
+  color: var(--bg-primary);
+}
+
+.brief-pill:focus-visible,
+.floating-wa-pill:focus-visible,
+.home-quick-pill:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.brief-date-row {
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.brief-optional-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .brief-optional-grid {
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
+
+.brief-preview-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.brief-preview-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.brief-preview-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.brief-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.brief-actions .btn-whatsapp {
+  width: 100%;
+  min-height: 48px;
+}
+
+.brief-secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 520px) {
+  .brief-secondary-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.brief-secondary-actions .btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+.brief-ig-followup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.brief-direct-box {
+  margin-top: 0.5rem;
+  padding: 1.5rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Homepage Quick-Start Shoot Pills */
+.home-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.home-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-light-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.home-quick-pill:hover {
+  border-color: var(--accent-gold);
+  background-color: rgba(212, 175, 55, 0.14);
+  transform: translateY(-1px);
+}
+
+/* Subtle Floating WhatsApp Availability Pill */
+.floating-wa-pill {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.65rem 1.05rem;
+  border-radius: 999px;
+  background-color: #121212;
+  color: #F5F5F0;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="light"] .floating-wa-pill {
+  background-color: #161616;
+  color: #FAF8F5;
+  box-shadow: 0 10px 26px rgba(18, 18, 18, 0.22);
+}
+
+.floating-wa-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-gold);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+}
+
+.floating-wa-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #25D366;
+  flex-shrink: 0;
+}
+
+.floating-wa-label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .floating-wa-pill {
+    right: 1.5rem;
+    bottom: 1.5rem;
+    padding: 0.65rem 1.15rem;
+  }
+
+  .floating-wa-label {
+    display: inline;
+  }
 }
