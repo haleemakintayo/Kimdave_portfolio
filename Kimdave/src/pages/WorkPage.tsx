@@ -2,6 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { projects } from '../data/projects';
 import { ProjectCard } from '../components/work/ProjectCard';
 import { CategoryFilter } from '../components/work/CategoryFilter';
+import { SeoHead } from '../components/seo/SeoHead';
+import { buildWorkJsonLd } from '../data/seoSchema';
 
 export const WorkPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -35,6 +37,12 @@ export const WorkPage: React.FC = () => {
 
   return (
     <div className="section-py" style={{ minHeight: '80vh' }}>
+      <SeoHead
+        title="Selected Work — Weddings, Convocations & Events | Kim Dave Photography"
+        description="Explore curated photography series by Kim Dave (Ayinde David Oluwatimileyin): Nigerian traditional weddings, OOU 35th Convocation, naming ceremonies, live worship concerts, and editorial stories across Lagos and Ogun State."
+        path="/work"
+        jsonLd={buildWorkJsonLd(publishedProjects)}
+      />
       <div className="container">
         <header className="section-header" style={{ marginBottom: '2.5rem' }}>
           <span className="section-label">Archive</span>

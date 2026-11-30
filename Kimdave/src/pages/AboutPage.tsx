@@ -1,9 +1,11 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Camera, Sparkles, MessageCircle } from 'lucide-react';
 import { siteSettings } from '../data/siteSettings';
 import { ResponsivePhoto } from '../components/ui/ResponsivePhoto';
 import { toProjectImage } from '../data/generated/curatedAssets';
+import { SeoHead } from '../components/seo/SeoHead';
+import { buildAboutJsonLd } from '../data/seoSchema';
 
 const mainPortrait = toProjectImage('about-main', {
   alt: 'Studio portrait of Ayinde David Oluwatimileyin (Kim Dave) wearing a deep crimson suit and grey patterned tie against a dark espresso backdrop',
@@ -22,16 +24,17 @@ const galleryPortraitPhoto = toProjectImage('about-gallery-bw', {
 });
 
 export const AboutPage: React.FC = () => {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'About Ayinde David Oluwatimileyin (Kim Dave) | Kim Dave Photography';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
-
   return (
     <div className="section-py" style={{ minHeight: '80vh' }}>
+      <SeoHead
+        title="About Ayinde David Oluwatimileyin (Kim Dave) | Kim Dave Photography"
+        description="Meet Ayinde David Oluwatimileyin, the Lagos-based Nigerian photographer behind Kim Dave Photography—crafting editorial portraits, corporate events, weddings, convocations, and milestone stories across Lagos, Ogun State, Nigeria, and worldwide."
+        path="/about"
+        image={mainPortrait.lightboxJpg || mainPortrait.src}
+        imageAlt={mainPortrait.alt}
+        type="profile"
+        jsonLd={buildAboutJsonLd()}
+      />
       <div className="container">
         {/* Editorial Introduction Header */}
         <header style={{ maxWidth: '840px', marginBottom: '3.5rem' }}>

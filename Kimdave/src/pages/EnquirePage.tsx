@@ -13,6 +13,8 @@ import {
   X,
 } from 'lucide-react';
 import { siteSettings } from '../data/siteSettings';
+import { SeoHead } from '../components/seo/SeoHead';
+import { buildSimplePageJsonLd } from '../data/seoSchema';
 
 const SHOOT_TYPES = [
   { id: 'weddings', label: 'Wedding / Traditional' },
@@ -146,6 +148,18 @@ export const EnquirePage: React.FC = () => {
 
   return (
     <div className="section-py" style={{ minHeight: '85vh' }}>
+      <SeoHead
+        title="Book a Shoot & Check Availability | Kim Dave Photography"
+        description="Build a 30-second shoot brief and check availability directly with Kim Dave Photography via WhatsApp, Instagram DM (@kim.dave_photography), or email for weddings, convocations, portraits, and corporate events in Lagos, Ogun State & worldwide."
+        path="/enquire"
+        jsonLd={buildSimplePageJsonLd(
+          'ContactPage',
+          'Book a Shoot & Check Availability | Kim Dave Photography',
+          'Check availability and send a 30-second photography brief to Kim Dave Photography in Lagos, Nigeria.',
+          '/enquire',
+          'Enquire'
+        )}
+      />
       <div className="container">
         <header style={{ maxWidth: '760px', marginBottom: '3rem' }}>
           <span className="section-label">30-Second Shoot Brief</span>

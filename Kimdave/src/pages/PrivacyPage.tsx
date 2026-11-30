@@ -2,10 +2,24 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { siteSettings } from '../data/siteSettings';
+import { SeoHead } from '../components/seo/SeoHead';
+import { buildSimplePageJsonLd } from '../data/seoSchema';
 
 export const PrivacyPage: React.FC = () => {
   return (
     <div className="section-py" style={{ minHeight: '80vh' }}>
+      <SeoHead
+        title="Privacy Notice | Kim Dave Photography"
+        description="Privacy notice, image rights policy, and direct contact terms for Kim Dave Photography in Lagos, Nigeria."
+        path="/privacy"
+        jsonLd={buildSimplePageJsonLd(
+          'WebPage',
+          'Privacy Notice | Kim Dave Photography',
+          'Privacy notice and image rights policy for Kim Dave Photography.',
+          '/privacy',
+          'Privacy'
+        )}
+      />
       <div className="container" style={{ maxWidth: '820px' }}>
         <div style={{ marginBottom: '2.5rem' }}>
           <Link

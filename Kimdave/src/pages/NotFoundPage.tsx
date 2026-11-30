@@ -1,10 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Home } from 'lucide-react';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export const NotFoundPage: React.FC = () => {
   return (
     <div className="section-py" style={{ minHeight: '75vh', display: 'flex', alignItems: 'center' }}>
+      <SeoHead
+        title="Page Not Found | Kim Dave Photography"
+        description="The requested portfolio page could not be found on Kim Dave Photography."
+        path="/404"
+        noIndex
+      />
       <div className="container" style={{ textAlign: 'center', maxWidth: '600px' }}>
         <span className="section-label" style={{ marginBottom: '1rem', display: 'inline-block' }}>
           404 — Page Not Found

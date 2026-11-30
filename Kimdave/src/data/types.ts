@@ -62,6 +62,9 @@ export interface FAQItem {
 }
 
 export interface SiteSettings {
+  siteUrl: string;
+  founderName: string;
+  ogImagePath: string;
   brandName: string;
   businessName: string;
   tagline: string;

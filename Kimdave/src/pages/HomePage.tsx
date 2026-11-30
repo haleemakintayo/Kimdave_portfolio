@@ -9,6 +9,8 @@ import { siteSettings } from '../data/siteSettings';
 import { ProjectCard } from '../components/work/ProjectCard';
 import { Accordion } from '../components/ui/Accordion';
 import { ResponsivePhoto } from '../components/ui/ResponsivePhoto';
+import { SeoHead } from '../components/seo/SeoHead';
+import { buildHomeJsonLd } from '../data/seoSchema';
 import { toProjectImage } from '../data/generated/curatedAssets';
 import hero800Webp from '../assets/hero/hero-portrait-0173-800.webp';
 import hero1400Webp from '../assets/hero/hero-portrait-0173-1400.webp';
@@ -29,6 +31,12 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
+      <SeoHead
+        title="Kim Dave Photography — Lagos & Ogun State Photographer | Weddings, Events & Editorial Portraits"
+        description="Kim Dave Photography by Ayinde David Oluwatimileyin — editorial portraits, Nigerian traditional weddings, university convocations, corporate events, naming ceremonies, and live concerts across Lagos, Ogun State, Nigeria & worldwide."
+        path="/"
+        jsonLd={buildHomeJsonLd(faqs)}
+      />
       {/* Hero Section */}
       <section className="hero-section" aria-label="Hero Introduction">
         <div className="hero-bg-wrapper">

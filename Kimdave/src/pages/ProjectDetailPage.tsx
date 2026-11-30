@@ -6,6 +6,8 @@ import { siteSettings } from '../data/siteSettings';
 import { Lightbox } from '../components/ui/Lightbox';
 import { ResponsivePhoto } from '../components/ui/ResponsivePhoto';
 import { ProjectCard } from '../components/work/ProjectCard';
+import { SeoHead } from '../components/seo/SeoHead';
+import { buildProjectJsonLd } from '../data/seoSchema';
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -68,6 +70,15 @@ export const ProjectDetailPage: React.FC = () => {
 
   return (
     <article className="section-py" style={{ minHeight: '80vh' }}>
+      <SeoHead
+        title={`${project.title} | Kim Dave Photography`}
+        description={project.summary}
+        path={`/work/${project.slug}`}
+        image={project.coverImage.lightboxJpg || project.coverImage.src}
+        imageAlt={project.coverImage.alt}
+        type="article"
+        jsonLd={buildProjectJsonLd(project)}
+      />
       <div className="container">
         {/* Back navigation */}
         <div style={{ marginBottom: '2.5rem' }}>
