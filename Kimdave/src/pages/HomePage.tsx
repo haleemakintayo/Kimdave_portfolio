@@ -6,7 +6,7 @@ import { services } from '../data/services';
 import { testimonials } from '../data/testimonials';
 import { faqs } from '../data/faqs';
 import { siteSettings } from '../data/siteSettings';
-import { ProjectCard } from '../components/work/ProjectCard';
+import { EventsCoverflow } from '../components/work/EventsCoverflow';
 import { Accordion } from '../components/ui/Accordion';
 import { ResponsivePhoto } from '../components/ui/ResponsivePhoto';
 import { SeoHead } from '../components/seo/SeoHead';
@@ -99,11 +99,7 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="projects-grid">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
+          <EventsCoverflow projects={featuredProjects} />
         </div>
       </section>
 
