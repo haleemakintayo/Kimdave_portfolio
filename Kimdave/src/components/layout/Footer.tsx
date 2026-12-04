@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { siteSettings } from '../../data/siteSettings';
 
 export const Footer: React.FC = () => {
@@ -9,6 +9,9 @@ export const Footer: React.FC = () => {
   };
 
   const currentYear = new Date().getFullYear();
+  const footerSocials = siteSettings.socialProfiles.filter(
+    (profile) => profile.featuredInFooter && profile.url
+  );
 
   return (
     <footer className="site-footer">
@@ -25,6 +28,20 @@ export const Footer: React.FC = () => {
             <p style={{ fontSize: '0.88rem', color: 'var(--text-light-secondary)' }}>
               {siteSettings.serviceArea}
             </p>
+            <div className="footer-social-row" aria-label="Social Media Profiles">
+              {footerSocials.map((profile) => (
+                <a
+                  key={profile.id}
+                  href={profile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-pill"
+                >
+                  <span>{profile.platform === 'X (Twitter)' ? 'X' : profile.platform}</span>
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="footer-links-col">

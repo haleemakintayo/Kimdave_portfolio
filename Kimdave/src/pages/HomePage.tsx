@@ -184,14 +184,17 @@ export const HomePage: React.FC = () => {
                 Meet Ayinde David Oluwatimileyin
               </h2>
               <p className="about-teaser-text">
-                Based in Lagos, Nigeria, Ayinde David Oluwatimileyin photographs editorial portraits, milestone birthdays, commercial campaigns, and corporate and live events under the name Kim Dave.
+                Ayinde David Oluwatimileyin is a Nigerian photographer, visual storyteller, and creative artist whose work sits at the intersection of creativity, technology, and human experience.
               </p>
               <p className="about-teaser-text">
-                Clients work with him for calm, clear direction on set and colour grading that respects natural skin texture and wardrobe detail. From a focused studio headshot to a full-day celebration, every brief is planned and confirmed with David directly.
+                As the creative behind Kim Dave Photography, he works across documentary, portrait, wedding, lifestyle, and corporate photography—observing people and moments with intention to create images that preserve experiences, communicate emotion, and tell stories.
+              </p>
+              <p className="about-teaser-quote">
+                “{siteSettings.personalQuote}”
               </p>
               <div>
                 <Link to="/about" className="btn btn-primary">
-                  <span>Read David’s Story & Approach</span>
+                  <span>Read David’s Full Bio &amp; Story</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>

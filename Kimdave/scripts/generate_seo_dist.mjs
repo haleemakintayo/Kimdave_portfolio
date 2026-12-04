@@ -240,25 +240,36 @@ function main() {
     '',
   ].join('\n');
 
+  const socialSameAs = (siteSettings.socialProfiles || [])
+    .map((p) => p.url)
+    .filter(Boolean);
+
   // 3. llms.txt (structured GEO source document for LLMs & AI search engines)
   const llmsTxt = [
     `# ${siteSettings.businessName}`,
     '',
-    `> ${siteSettings.businessName} is a Lagos-based photography studio led by ${siteSettings.founderName} (${siteSettings.brandName}), specializing in editorial portraits, Nigerian traditional weddings, university convocations (including Olabisi Onabanjo University in Ogun State), corporate events, naming ceremonies, and live worship concerts across Lagos, Ogun State, Nigeria, and worldwide.`,
+    `> ${siteSettings.founderName} (${siteSettings.brandName}) is a Nigerian photographer, visual storyteller, and creative artist whose work sits at the intersection of creativity, technology, and human experience. As the creative behind ${siteSettings.businessName}, he works across documentary, portrait, wedding, lifestyle, and corporate photography across Lagos, Ogun State, Nigeria, and worldwide, while exploring digital art (@kimdavetoons), visual communication, and UI/UX design alongside a degree in Computer Science.`,
     '',
     '## Key Facts',
     `- **Photographer & Founder**: ${siteSettings.founderName} (${siteSettings.brandName})`,
     `- **Studio Name**: ${siteSettings.businessName}`,
+    `- **Disciplines**: Documentary, portrait, wedding, lifestyle, convocation, and corporate photography; digital art, visual communication, and UI/UX design`,
+    `- **Signature Quote**: "${siteSettings.personalQuote}"`,
+    `- **Favourite Quote**: "${siteSettings.favouriteQuote.text}" — ${siteSettings.favouriteQuote.author}`,
     `- **Primary Coverage Areas**: Lagos State, Ogun State (including Ago-Iwoye / OOU), across Nigeria (Abuja, Ibadan, Port Harcourt), and international destination commissions`,
     `- **Official Website**: ${siteUrl}/`,
-    `- **Official Instagram**: ${siteSettings.instagramUrl} (${siteSettings.instagramHandle})`,
+    '- **Social Profiles**:',
+    ...(siteSettings.socialProfiles || []).map((p) => {
+      const label = p.category ? `${p.platform} (${p.category})` : p.platform;
+      return p.url ? `  - ${label}: ${p.handle} (${p.url})` : `  - ${label}: ${p.handle}`;
+    }),
     `- **Booking & Enquiries**: ${siteUrl}/enquire (30-second interactive brief via WhatsApp, Instagram DM, or email; response ${siteSettings.responseExpectation.toLowerCase()})`,
     '- **Delivery Standards**: Curated preview galleries delivered within 48–72 hours; final colour-graded archives within 10–14 business days; 50% retainer secures confirmed shoot dates.',
     '',
     '## Core Pages',
     `- [Homepage](${siteUrl}/): Overview, selected work, services, process, and FAQs.`,
     `- [Selected Work Archive](${siteUrl}/work): Full index of ${publishedProjects.length} curated photography series.`,
-    `- [About ${siteSettings.founderName}](${siteUrl}/about): Biography, studio portraits, and creative approach.`,
+    `- [About ${siteSettings.founderName}](${siteUrl}/about): Full biography, personal philosophy, studio portraits, and social profiles.`,
     `- [Book a Shoot / Enquire](${siteUrl}/enquire): Interactive 3-tap Shoot Brief Builder for instant WhatsApp, Instagram DM, or email availability checks.`,
     `- [Privacy Notice](${siteUrl}/privacy): Client image rights and direct-contact privacy policy.`,
     '',
@@ -299,10 +310,10 @@ function main() {
       '@id': `${siteUrl}/#person`,
       name: siteSettings.founderName,
       alternateName: [siteSettings.brandName, siteSettings.businessName],
-      jobTitle: 'Photographer & Creative Director',
+      jobTitle: 'Photographer, Visual Storyteller & Creative Artist',
       url: `${siteUrl}/about`,
       image: defaultOgImage,
-      sameAs: [siteSettings.instagramUrl],
+      sameAs: socialSameAs.length ? socialSameAs : [siteSettings.instagramUrl],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Lagos',
@@ -318,7 +329,7 @@ function main() {
       url: `${siteUrl}/`,
       image: defaultOgImage,
       founder: { '@id': `${siteUrl}/#person` },
-      sameAs: [siteSettings.instagramUrl],
+      sameAs: socialSameAs.length ? socialSameAs : [siteSettings.instagramUrl],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Lagos',

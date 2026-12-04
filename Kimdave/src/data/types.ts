@@ -61,6 +61,15 @@ export interface FAQItem {
   category?: string;
 }
 
+export interface SocialProfile {
+  id: string;
+  platform: string;
+  category?: string;
+  handle: string;
+  url?: string;
+  featuredInFooter?: boolean;
+}
+
 export interface SiteSettings {
   siteUrl: string;
   founderName: string;
@@ -76,6 +85,12 @@ export interface SiteSettings {
   whatsappPrefillText: string;
   instagramHandle: string;
   instagramUrl: string;
+  personalQuote: string;
+  favouriteQuote: {
+    text: string;
+    author: string;
+  };
+  socialProfiles: SocialProfile[];
   responseExpectation: string;
   availabilityDisclaimer: string;
 }

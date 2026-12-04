@@ -1,20 +1,29 @@
 # Kim Dave Photography
 
-> Kim Dave Photography is a Lagos-based photography studio led by Ayinde David Oluwatimileyin (Kim Dave), specializing in editorial portraits, Nigerian traditional weddings, university convocations (including Olabisi Onabanjo University in Ogun State), corporate events, naming ceremonies, and live worship concerts across Lagos, Ogun State, Nigeria, and worldwide.
+> Ayinde David Oluwatimileyin (Kim Dave) is a Nigerian photographer, visual storyteller, and creative artist whose work sits at the intersection of creativity, technology, and human experience. As the creative behind Kim Dave Photography, he works across documentary, portrait, wedding, lifestyle, and corporate photography across Lagos, Ogun State, Nigeria, and worldwide, while exploring digital art (@kimdavetoons), visual communication, and UI/UX design alongside a degree in Computer Science.
 
 ## Key Facts
 - **Photographer & Founder**: Ayinde David Oluwatimileyin (Kim Dave)
 - **Studio Name**: Kim Dave Photography
+- **Disciplines**: Documentary, portrait, wedding, lifestyle, convocation, and corporate photography; digital art, visual communication, and UI/UX design
+- **Signature Quote**: "Taking a picture is like breathing to me."
+- **Favourite Quote**: "Any man could, if he were so inclined, be the sculptor of his own brain." — Santiago Ramón y Cajal
 - **Primary Coverage Areas**: Lagos State, Ogun State (including Ago-Iwoye / OOU), across Nigeria (Abuja, Ibadan, Port Harcourt), and international destination commissions
 - **Official Website**: https://kimdave.vercel.app/
-- **Official Instagram**: https://www.instagram.com/kim.dave_photography/ (@kim.dave_photography)
+- **Social Profiles**:
+  - Instagram (Photography): @kim.dave_photography (https://www.instagram.com/kim.dave_photography/)
+  - Instagram (Digital Art): @kimdavetoons (https://www.instagram.com/kimdavetoons/)
+  - TikTok (Photography): @kimdavephotography (https://www.tiktok.com/@kimdavephotography)
+  - X (Twitter): @KimDave345 (https://x.com/KimDave345)
+  - Pinterest: Kim Dave Photography (https://pin.it/6rFRACtqI)
+  - Facebook: Ayinde David Oluwatimileyin
 - **Booking & Enquiries**: https://kimdave.vercel.app/enquire (30-second interactive brief via WhatsApp, Instagram DM, or email; response within 24–48 hours)
 - **Delivery Standards**: Curated preview galleries delivered within 48–72 hours; final colour-graded archives within 10–14 business days; 50% retainer secures confirmed shoot dates.
 
 ## Core Pages
 - [Homepage](https://kimdave.vercel.app/): Overview, selected work, services, process, and FAQs.
 - [Selected Work Archive](https://kimdave.vercel.app/work): Full index of 7 curated photography series.
-- [About Ayinde David Oluwatimileyin](https://kimdave.vercel.app/about): Biography, studio portraits, and creative approach.
+- [About Ayinde David Oluwatimileyin](https://kimdave.vercel.app/about): Full biography, personal philosophy, studio portraits, and social profiles.
 - [Book a Shoot / Enquire](https://kimdave.vercel.app/enquire): Interactive 3-tap Shoot Brief Builder for instant WhatsApp, Instagram DM, or email availability checks.
 - [Privacy Notice](https://kimdave.vercel.app/privacy): Client image rights and direct-contact privacy policy.
 

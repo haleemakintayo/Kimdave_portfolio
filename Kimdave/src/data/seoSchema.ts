@@ -28,18 +28,21 @@ export function buildBreadcrumbSchema(
 export function buildOrganizationAndPersonNodes(): JsonLdObject[] {
   const baseUrl = siteSettings.siteUrl.replace(/\/+$/, '');
   const ogImage = toAbsoluteUrl(siteSettings.ogImagePath);
+  const socialSameAs = siteSettings.socialProfiles
+    .map((p) => p.url)
+    .filter((url): url is string => Boolean(url));
 
   const personNode: JsonLdObject = {
     '@type': 'Person',
     '@id': `${baseUrl}/#person`,
     name: siteSettings.founderName,
     alternateName: [siteSettings.brandName, siteSettings.businessName],
-    jobTitle: 'Photographer & Creative Director',
+    jobTitle: 'Photographer, Visual Storyteller & Creative Artist',
     description:
-      'Lagos-based Nigerian photographer specializing in editorial portraiture, traditional weddings, university convocations, corporate events, naming ceremonies, and live concerts across Lagos, Ogun State, Nigeria, and worldwide.',
+      'Ayinde David Oluwatimileyin is a Nigerian photographer, visual storyteller, and creative artist behind Kim Dave Photography—working across documentary, portrait, wedding, lifestyle, and corporate photography, digital art (@kimdavetoons), visual communication, and UI/UX design while pursuing a degree in Computer Science.',
     url: `${baseUrl}/about`,
     image: ogImage,
-    sameAs: [siteSettings.instagramUrl],
+    sameAs: socialSameAs,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Lagos',
@@ -47,12 +50,17 @@ export function buildOrganizationAndPersonNodes(): JsonLdObject[] {
       addressCountry: 'NG',
     },
     knowsAbout: [
+      'Documentary Photography',
       'Editorial Portrait Photography',
       'Nigerian Traditional Wedding Photography',
+      'Lifestyle Photography',
       'University Convocation Photography',
       'Corporate Event Photography',
       'Naming Ceremony Photography',
       'Live Concert Photography',
+      'Digital Art',
+      'Visual Communication',
+      'UI/UX Design',
     ],
   };
 
@@ -62,11 +70,11 @@ export function buildOrganizationAndPersonNodes(): JsonLdObject[] {
     name: siteSettings.businessName,
     alternateName: siteSettings.brandName,
     description:
-      'Editorial portrait, wedding, convocation, corporate event, naming ceremony, and concert photography studio led by Ayinde David Oluwatimileyin in Lagos, covering Lagos, Ogun State, Nigeria, and international commissions.',
+      'Documentary, portrait, wedding, lifestyle, convocation, and corporate photography studio led by Ayinde David Oluwatimileyin (Kim Dave) in Lagos, covering Lagos, Ogun State, Nigeria, and international commissions.',
     url: `${baseUrl}/`,
     image: ogImage,
     founder: { '@id': `${baseUrl}/#person` },
-    sameAs: [siteSettings.instagramUrl],
+    sameAs: socialSameAs,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Lagos',
