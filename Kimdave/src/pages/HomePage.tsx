@@ -1,33 +1,226 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Sparkles, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { projects } from '../data/projects';
-import { services } from '../data/services';
-import { testimonials } from '../data/testimonials';
-import { faqs } from '../data/faqs';
+import { disciplines, heroPortraitImage, groupEditorialImage } from '../data/disciplines';
 import { siteSettings } from '../data/siteSettings';
-import { EventsCoverflow } from '../components/work/EventsCoverflow';
-import { Accordion } from '../components/ui/Accordion';
 import { ResponsivePhoto } from '../components/ui/ResponsivePhoto';
 import { SeoHead } from '../components/seo/SeoHead';
 import { buildHomeJsonLd } from '../data/seoSchema';
 import { toProjectImage } from '../data/generated/curatedAssets';
-import hero800Webp from '../assets/hero/hero-portrait-0173-800.webp';
-import hero1400Webp from '../assets/hero/hero-portrait-0173-1400.webp';
-import hero2000Webp from '../assets/hero/hero-portrait-0173-2000.webp';
-import hero800Jpg from '../assets/hero/hero-portrait-0173-800.jpg';
-import hero1400Jpg from '../assets/hero/hero-portrait-0173-1400.jpg';
-import hero2000Jpg from '../assets/hero/hero-portrait-0173-2000.jpg';
+import { useInViewReveal } from '../hooks/useInViewReveal';
+import { useParallax } from '../hooks/useParallax';
+import type { Project, ProjectImage } from '../data/types';
 
-const HERO_SIZES = '(min-width: 1200px) 840px, (min-width: 960px) 58vw, 100vw';
+interface HeroPlate {
+  id: string;
+  label: string;
+  location: string;
+  image: ProjectImage;
+  focalDesktop: string;
+  focalMobile: string;
+}
 
-const aboutPreviewPortrait = toProjectImage('about-main', {
+const HERO_PLATES: HeroPlate[] = [
+  {
+    id: 'sacred-union',
+    label: 'Sacred Union — Traditional Ceremony',
+    location: 'Lagos, Nigeria',
+    image: toProjectImage('aug24-02', {
+      alt: 'Seated bride and groom in traditional plum embroidered agbada and emerald lace iro and buba under golden studio lighting',
+      focalPoint: '50% 18%',
+    }),
+    focalDesktop: '56% 18%',
+    focalMobile: '52% 18%',
+  },
+  {
+    id: 'studio-portrait',
+    label: 'Editorial Studio Portraiture',
+    location: 'Lagos, Nigeria',
+    image: heroPortraitImage,
+    focalDesktop: '54% 18%',
+    focalMobile: '50% 18%',
+  },
+  {
+    id: 'ensemble-portrait',
+    label: 'Contemporary Editorial Ensemble',
+    location: 'Lagos, Nigeria',
+    image: groupEditorialImage,
+    focalDesktop: '50% 22%',
+    focalMobile: '50% 24%',
+  },
+];
+
+const aboutMainPortrait = toProjectImage('about-main', {
   alt: 'Studio portrait of Ayinde David Oluwatimileyin (Kim Dave), Lagos portrait and editorial photographer',
   focalPoint: '50% 18%',
 });
 
+const aboutGalleryFrame = toProjectImage('about-gallery-bw', {
+  alt: 'Black-and-white photograph of Ayinde David Oluwatimileyin studying an exhibition wall of Nigerian portraits',
+  focalPoint: '50% 42%',
+});
+
+const closingBackdrop = toProjectImage('aug24-03', {
+  alt: '',
+  focalPoint: '50% 28%',
+});
+
+const EXPERIENCE_STEPS = [
+  {
+    num: '01',
+    title: 'The Conversation',
+    body: 'Every commission begins with a calm, unhurried conversation—sharing your date, your city, and what the occasion truly means to you.',
+  },
+  {
+    num: '02',
+    title: 'Understanding the Story',
+    body: 'We align on atmosphere, light, timing, and the people who matter most, so when the day arrives nothing feels rushed or improvised.',
+  },
+  {
+    num: '03',
+    title: 'The Photography Experience',
+    body: 'Quiet observation when moments unfold naturally, and gentle, clear direction whenever portraits call for poise and presence.',
+  },
+  {
+    num: '04',
+    title: 'The Final Collection',
+    body: 'Each photograph is individually sequenced and hand-finished into a cohesive private gallery built to hold its weight for decades.',
+  },
+] as const;
+
+interface EditorialStoryCardProps {
+  project: Project;
+  variant: 'lead' | 'wide' | 'tall' | 'portrait' | 'landscape';
+  sizes: string;
+  indexLabel: string;
+}
+
+const EditorialStoryCard: React.FC<EditorialStoryCardProps> = ({
+  project,
+  variant,
+  sizes,
+  indexLabel,
+}) => {
+  const { ref, isVisible } = useInViewReveal<HTMLElement>();
+
+  if (variant === 'lead') {
+    return (
+      <article
+        ref={ref}
+        className={`story-lead reveal ${isVisible ? 'reveal--visible' : ''}`}
+      >
+        <Link to={`/work/${project.slug}`} className="story-lead-media">
+          <ResponsivePhoto
+            image={project.coverImage}
+            sizes={sizes}
+            className="story-photo"
+            loading="eager"
+            style={{ objectPosition: project.coverImage.focalPoint || '50% 22%' }}
+          />
+        </Link>
+
+        <div className="story-lead-body">
+          <div className="story-meta-row">
+            <span className="story-index tabular-nums">{indexLabel}</span>
+            <span className="story-category">{project.category}</span>
+          </div>
+          <h3 className="story-lead-title">
+            <Link to={`/work/${project.slug}`}>{project.title}</Link>
+          </h3>
+          <p className="story-summary">{project.summary}</p>
+          <p className="story-dateline">
+            {project.details?.date}
+            {project.details?.location ? ` · ${project.details.location}` : ''}
+          </p>
+          <Link to={`/work/${project.slug}`} className="editorial-link">
+            <span>Explore Story</span>
+            <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+          </Link>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article
+      ref={ref}
+      className={`story-plate story-plate--${variant} reveal ${isVisible ? 'reveal--visible' : ''}`}
+    >
+      <Link to={`/work/${project.slug}`} className="story-plate-link">
+        <div className={`story-plate-media story-plate-media--${variant}`}>
+          <ResponsivePhoto
+            image={project.coverImage}
+            sizes={sizes}
+            className="story-photo"
+            loading="lazy"
+            style={{ objectPosition: project.coverImage.focalPoint || '50% 24%' }}
+          />
+        </div>
+        <div className="story-plate-info">
+          <div className="story-meta-row">
+            <span className="story-index tabular-nums">{indexLabel}</span>
+            <span className="story-category">{project.category}</span>
+            {project.details?.date && (
+              <span className="story-date tabular-nums">{project.details.date}</span>
+            )}
+          </div>
+          <h3 className="story-plate-title">{project.title}</h3>
+          <div className="story-plate-foot">
+            <span className="story-location">
+              {project.details?.location || 'Lagos, Nigeria'}
+            </span>
+            <span className="story-explore-cue">
+              <span>Explore Story</span>
+              <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+            </span>
+          </div>
+        </div>
+      </Link>
+    </article>
+  );
+};
+
 export const HomePage: React.FC = () => {
-  const featuredProjects = projects.filter((p) => p.featured && p.published).slice(0, 6);
+  const [activePlateIndex, setActivePlateIndex] = useState(0);
+  const [isHeroPaused, setIsHeroPaused] = useState(false);
+  const [activeDisciplineIndex, setActiveDisciplineIndex] = useState(0);
+
+  const portraitParallaxRef = useParallax<HTMLDivElement>(18);
+  const insetParallaxRef = useParallax<HTMLDivElement>(-16);
+  const { ref: photographerRef, isVisible: isPhotographerVisible } =
+    useInViewReveal<HTMLDivElement>();
+  const { ref: experienceRef, isVisible: isExperienceVisible } =
+    useInViewReveal<HTMLDivElement>();
+  const { ref: closingRef, isVisible: isClosingVisible } =
+    useInViewReveal<HTMLDivElement>();
+
+  useEffect(() => {
+    if (isHeroPaused) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setActivePlateIndex((prev) => (prev + 1) % HERO_PLATES.length);
+    }, 6800);
+
+    return () => window.clearInterval(timer);
+  }, [isHeroPaused]);
+
+  const curatedStories = projects.filter((p) => p.published);
+  const [leadStory, story2, story3, story4, story5, story6, story7] = curatedStories;
+  const activePlate = HERO_PLATES[activePlateIndex];
+  const activeDiscipline = disciplines[activeDisciplineIndex];
+
+  const handleScrollToWork = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const target = document.getElementById('selected-work');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <>
@@ -35,128 +228,313 @@ export const HomePage: React.FC = () => {
         title="Kim Dave Photography — Lagos & Ogun State Photographer | Weddings, Events & Editorial Portraits"
         description="Kim Dave Photography by Ayinde David Oluwatimileyin — editorial portraits, Nigerian traditional weddings, university convocations, corporate events, naming ceremonies, and live concerts across Lagos, Ogun State, Nigeria & worldwide."
         path="/"
-        jsonLd={buildHomeJsonLd(faqs)}
+        jsonLd={buildHomeJsonLd()}
       />
-      {/* Hero Section */}
-      <section className="hero-section" aria-label="Hero Introduction">
-        <div className="hero-bg-wrapper">
-          <picture className="hero-picture">
-            <source
-              type="image/webp"
-              srcSet={`${hero800Webp} 800w, ${hero1400Webp} 1400w, ${hero2000Webp} 2000w`}
-              sizes={HERO_SIZES}
-            />
-            <img
-              src={hero1400Jpg}
-              srcSet={`${hero800Jpg} 800w, ${hero1400Jpg} 1400w, ${hero2000Jpg} 2000w`}
-              sizes={HERO_SIZES}
-              alt="Studio portrait of a smiling subject in a pearl-embellished double-breasted suit seated in a velvet armchair against a warm espresso backdrop, photographed by Kim Dave"
-              className="hero-bg-img"
-              width={2000}
-              height={2500}
-              decoding="sync"
-              fetchPriority="high"
-            />
-          </picture>
-          <div className="hero-overlay-gradient"></div>
+
+      {/* SECTION A: IMMERSIVE CINEMATIC HERO */}
+      <section
+        className="hero-cinema surface-dark"
+        aria-label="Kim Dave Photography Showcase"
+        onMouseEnter={() => setIsHeroPaused(true)}
+        onMouseLeave={() => setIsHeroPaused(false)}
+      >
+        <div className="hero-stage" aria-hidden="true">
+          {HERO_PLATES.map((plate, index) => {
+            const isActive = index === activePlateIndex;
+            return (
+              <div
+                key={plate.id}
+                className={`hero-plate ${isActive ? 'hero-plate--active' : ''}`}
+              >
+                <ResponsivePhoto
+                  image={plate.image}
+                  sizes="100vw"
+                  className="hero-plate-img"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding={index === 0 ? 'sync' : 'async'}
+                  style={
+                    {
+                      '--focal-desktop': plate.focalDesktop,
+                      '--focal-mobile': plate.focalMobile,
+                    } as React.CSSProperties
+                  }
+                />
+              </div>
+            );
+          })}
+          <div className="hero-scrim" />
         </div>
 
-        <div className="container">
-          <div className="hero-content">
-            <p className="hero-location">
-              <span>{siteSettings.baseCity}</span>
-              <span className="hero-location-sep" aria-hidden="true">·</span>
-              <span>Available Worldwide</span>
+        <div className="container hero-inner">
+          <div className="hero-copy">
+            <h1 className="hero-headline">
+              <span className="hero-headline-line">
+                Portraits with <em>presence.</em>
+              </span>
+              <span className="hero-headline-line">
+                Stories worth <em>keeping.</em>
+              </span>
+            </h1>
+            <p className="hero-lead">
+              Photographs that hold more than a moment. They preserve the atmosphere, emotion and stories that make it unforgettable.
             </p>
-            <h1 className="hero-title">{siteSettings.tagline}</h1>
-            <p className="hero-subtitle">
-              Editorial portraiture, celebratory milestones, and documentary stories crafted with cinematic lighting and quiet intention.
-            </p>
-            <div className="hero-actions">
-              <Link to="/work" className="btn btn-primary">
-                <span>View Selected Work</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+            <div className="hero-cta-row">
+              <a
+                href="#selected-work"
+                onClick={handleScrollToWork}
+                className="btn btn-solid"
+              >
+                <span>Explore the Work</span>
+                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+              </a>
               <Link to="/enquire" className="btn btn-outline">
-                <span>Enquire About a Shoot</span>
+                <span>Book a Session</span>
               </Link>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Selected Work Section */}
-      <section className="section-py" aria-labelledby="selected-work-title">
-        <div className="container">
-          <div className="section-header with-action">
-            <div>
-              <span className="section-label">Portfolio</span>
-              <h2 id="selected-work-title" className="section-title">Selected Work</h2>
+          <div className="hero-controls">
+            <div className="hero-plate-caption">
+              <span className="hero-plate-title">{activePlate.label}</span>
+              <span className="hero-plate-location">Lagos, Nigeria · Available Worldwide</span>
             </div>
-            <Link to="/work" className="btn btn-outline btn-sm">
-              <span>Explore All Projects</span>
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
+            <div className="hero-switcher" role="tablist" aria-label="Featured hero photographs">
+              {HERO_PLATES.map((plate, index) => {
+                const isActive = index === activePlateIndex;
+                return (
+                  <button
+                    key={plate.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Show ${plate.label}`}
+                    className={`hero-switch-btn tabular-nums ${isActive ? 'hero-switch-btn--active' : ''}`}
+                    onClick={() => setActivePlateIndex(index)}
+                  >
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <span className="hero-switch-bar" aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
           </div>
-
-          <EventsCoverflow projects={featuredProjects} />
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="section-py" style={{ backgroundColor: 'var(--bg-elevated)', borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }} aria-labelledby="services-title">
+      {/* SECTION B: SELECTED WORK — ASYMMETRIC EDITORIAL MONOGRAPH */}
+      <section id="selected-work" className="editorial-section surface-ivory" aria-labelledby="selected-work-heading">
         <div className="container">
-          <div className="section-header">
-            <span className="section-label">Services & Offerings</span>
-            <h2 id="services-title" className="section-title">Tailored Photographic Experiences</h2>
-            <p style={{ color: 'var(--text-secondary)', maxWidth: '640px' }}>
-              Whether commemorating personal milestones or executing commercial briefs, every session is approached with collaborative creative direction and meticulous attention to detail.
-            </p>
+          <div className="section-intro">
+            <h2 id="selected-work-heading" className="display-heading">
+              Selected Work
+            </h2>
+            <div className="section-intro-aside">
+              <p className="section-intro-text">
+                Seven curated photographic stories across weddings, convocations, family milestones, and live worship—photographed in Lagos and Ogun State.
+              </p>
+              <Link to="/work" className="editorial-link">
+                <span>View Full Archive</span>
+                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
-          <div className="services-grid">
-            {services.map((service) => (
-              <article key={service.id} className="service-card">
-                <div>
-                  <span className="service-card-tag">{service.categoryTag}</span>
-                  <h3 className="service-card-title">{service.title}</h3>
-                  <p className="service-card-desc">{service.description}</p>
+          <div className="selected-work-flow">
+            {leadStory && (
+              <EditorialStoryCard
+                project={leadStory}
+                variant="lead"
+                sizes="(min-width: 1200px) 780px, (min-width: 768px) 62vw, 96vw"
+                indexLabel="01"
+              />
+            )}
 
-                  <div className="service-card-meta">
-                    <h4>Who It Is For</h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{service.targetAudience}</p>
-                  </div>
+            <div className="editorial-pair editorial-pair--7-5">
+              {story2 && (
+                <EditorialStoryCard
+                  project={story2}
+                  variant="wide"
+                  sizes="(min-width: 1200px) 720px, (min-width: 768px) 56vw, 96vw"
+                  indexLabel="02"
+                />
+              )}
+              {story3 && (
+                <EditorialStoryCard
+                  project={story3}
+                  variant="tall"
+                  sizes="(min-width: 1200px) 520px, (min-width: 768px) 40vw, 96vw"
+                  indexLabel="03"
+                />
+              )}
+            </div>
 
-                  <div className="service-card-meta" style={{ marginTop: '1rem' }}>
-                    <h4>What to Expect</h4>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{service.whatToExpect}</p>
-                  </div>
+            <div className="editorial-pair editorial-pair--5-7">
+              {story4 && (
+                <EditorialStoryCard
+                  project={story4}
+                  variant="portrait"
+                  sizes="(min-width: 1200px) 520px, (min-width: 768px) 40vw, 96vw"
+                  indexLabel="04"
+                />
+              )}
+              {story5 && (
+                <EditorialStoryCard
+                  project={story5}
+                  variant="wide"
+                  sizes="(min-width: 1200px) 720px, (min-width: 768px) 56vw, 96vw"
+                  indexLabel="05"
+                />
+              )}
+            </div>
 
-                  <div className="service-card-meta" style={{ marginTop: '1rem' }}>
-                    <h4>Includes</h4>
-                    <ul className="service-card-inclusions">
-                      {service.inclusions.map((inc, idx) => (
-                        <li key={idx}>
-                          <Check size={16} aria-hidden="true" />
-                          <span>{inc}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+            <div className="editorial-pair editorial-pair--7-5">
+              {story6 && (
+                <EditorialStoryCard
+                  project={story6}
+                  variant="landscape"
+                  sizes="(min-width: 1200px) 720px, (min-width: 768px) 56vw, 96vw"
+                  indexLabel="06"
+                />
+              )}
+              {story7 && (
+                <EditorialStoryCard
+                  project={story7}
+                  variant="portrait"
+                  sizes="(min-width: 1200px) 520px, (min-width: 768px) 40vw, 96vw"
+                  indexLabel="07"
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '1rem' }}>
-                  <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontStyle: 'italic' }}>
-                    {service.startingPrice}
-                  </span>
-                  <Link
-                    to={`/enquire?service=${service.slug}`}
-                    className="btn btn-outline btn-sm"
-                    style={{ width: '100%' }}
+      {/* SECTION C: PHOTOGRAPHY DISCIPLINES */}
+      <section id="disciplines" className="editorial-section surface-dark" aria-labelledby="disciplines-heading">
+        <div className="container">
+          <div className="section-intro">
+            <h2 id="disciplines-heading" className="display-heading">
+              Disciplines
+            </h2>
+            <div className="section-intro-aside">
+              <p className="section-intro-text">
+                Each commission is shaped around the atmosphere of the room—whether an intimate studio portrait, a traditional wedding, or a full auditorium.
+              </p>
+            </div>
+          </div>
+
+          {/* Desktop interactive exhibition index */}
+          <div className="disciplines-desktop">
+            <div className="disciplines-stage">
+              <div className="disciplines-frame">
+                {disciplines.map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className={`disciplines-slide ${idx === activeDisciplineIndex ? 'disciplines-slide--active' : ''}`}
+                    aria-hidden={idx !== activeDisciplineIndex}
                   >
-                    <span>Enquire About This Service</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
+                    <ResponsivePhoto
+                      image={item.image}
+                      sizes="(min-width: 1200px) 480px, 40vw"
+                      className="disciplines-photo"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      style={{ objectPosition: item.image.focalPoint || '50% 24%' }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="disciplines-stage-caption">
+                <span className="tabular-nums">{activeDiscipline.number} / 06</span>
+                <span>{activeDiscipline.note}</span>
+              </div>
+            </div>
+
+            <div className="disciplines-list" role="list">
+              {disciplines.map((item, idx) => {
+                const isActive = idx === activeDisciplineIndex;
+                return (
+                  <div
+                    key={item.id}
+                    role="listitem"
+                    className={`discipline-row ${isActive ? 'discipline-row--active' : ''}`}
+                    onMouseEnter={() => setActiveDisciplineIndex(idx)}
+                  >
+                    <button
+                      type="button"
+                      className="discipline-trigger"
+                      onClick={() => setActiveDisciplineIndex(idx)}
+                      onFocus={() => setActiveDisciplineIndex(idx)}
+                      aria-expanded={isActive}
+                    >
+                      <span className="discipline-num tabular-nums">{item.number}</span>
+                      <span className="discipline-title">{item.title}</span>
+                      <ArrowUpRight
+                        size={18}
+                        strokeWidth={1.4}
+                        className="discipline-arrow"
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <div className="discipline-detail">
+                      <p className="discipline-desc">{item.description}</p>
+                      <div className="discipline-links">
+                        <Link
+                          to={`/enquire?service=${item.enquirySlug}`}
+                          className="editorial-link"
+                        >
+                          <span>Enquire for this discipline</span>
+                          <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                        </Link>
+                        {item.relatedProjectSlug && (
+                          <Link
+                            to={`/work/${item.relatedProjectSlug}`}
+                            className="editorial-link editorial-link--muted"
+                          >
+                            <span>View Related Story</span>
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Mobile & Tablet photographic spreads */}
+          <div className="disciplines-mobile">
+            {disciplines.map((item) => (
+              <article key={item.id} className="discipline-mobile-spread">
+                <div className="discipline-mobile-media">
+                  <ResponsivePhoto
+                    image={item.image}
+                    sizes="94vw"
+                    className="disciplines-photo"
+                    loading="lazy"
+                    style={{ objectPosition: item.image.focalPoint || '50% 24%' }}
+                  />
+                </div>
+                <div className="discipline-mobile-body">
+                  <span className="discipline-num tabular-nums">{item.number}</span>
+                  <h3 className="discipline-mobile-title">{item.title}</h3>
+                  <p className="discipline-desc">{item.description}</p>
+                  <div className="discipline-links">
+                    <Link
+                      to={`/enquire?service=${item.enquirySlug}`}
+                      className="editorial-link"
+                    >
+                      <span>Enquire</span>
+                      <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    </Link>
+                    {item.relatedProjectSlug && (
+                      <Link
+                        to={`/work/${item.relatedProjectSlug}`}
+                        className="editorial-link editorial-link--muted"
+                      >
+                        <span>View Story</span>
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
@@ -164,159 +542,134 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* About Preview Section */}
-      <section className="section-py" aria-labelledby="about-preview-title">
+      {/* SECTION D: THE PHOTOGRAPHER */}
+      <section className="editorial-section surface-ivory" aria-labelledby="photographer-heading">
         <div className="container">
-          <div className="about-teaser">
-            <div className="about-teaser-img-wrapper">
-              <ResponsivePhoto
-                image={aboutPreviewPortrait}
-                sizes="(min-width: 1024px) 560px, (min-width: 840px) 46vw, 94vw"
-                className="about-teaser-img"
-                loading="lazy"
-                style={{ objectPosition: aboutPreviewPortrait.focalPoint }}
-              />
+          <div
+            ref={photographerRef}
+            className={`photographer-spread reveal ${isPhotographerVisible ? 'reveal--visible' : ''}`}
+          >
+            <div className="photographer-visuals">
+              <div ref={portraitParallaxRef} className="photographer-main-frame">
+                <ResponsivePhoto
+                  image={aboutMainPortrait}
+                  sizes="(min-width: 1024px) 540px, 94vw"
+                  className="photographer-photo"
+                  loading="lazy"
+                  style={{ objectPosition: aboutMainPortrait.focalPoint }}
+                />
+              </div>
+              <div ref={insetParallaxRef} className="photographer-inset-frame">
+                <ResponsivePhoto
+                  image={aboutGalleryFrame}
+                  sizes="(min-width: 1024px) 260px, 50vw"
+                  className="photographer-photo"
+                  loading="lazy"
+                  style={{ objectPosition: aboutGalleryFrame.focalPoint }}
+                />
+              </div>
             </div>
 
-            <div className="about-teaser-content">
-              <span className="section-label">About the Photographer</span>
-              <h2 id="about-preview-title" className="section-title">
-                Meet Ayinde David Oluwatimileyin
+            <div className="photographer-narrative">
+              <h2 id="photographer-heading" className="display-heading">
+                Ayinde David Oluwatimileyin
               </h2>
-              <p className="about-teaser-text">
-                Ayinde David Oluwatimileyin is a Nigerian photographer, visual storyteller, and creative artist whose work sits at the intersection of creativity, technology, and human experience.
+              <p className="photographer-role">
+                Photographer &amp; Visual Storyteller · Lagos, Nigeria
               </p>
-              <p className="about-teaser-text">
-                As the creative behind Kim Dave Photography, he works across documentary, portrait, wedding, lifestyle, and corporate photography—observing people and moments with intention to create images that preserve experiences, communicate emotion, and tell stories.
-              </p>
-              <p className="about-teaser-quote">
+              <div className="photographer-prose">
+                <p>
+                  Behind Kim Dave Photography is a quiet belief that the finest photographs rarely shout. They pay attention—to the way light rests on woven lace, to the breath before a vow, to the stillness inside a crowded hall.
+                </p>
+                <p>
+                  Working across documentary, portrait, wedding, lifestyle, and corporate photography in Lagos, Ogun State, and international assignments, David pairs a patient editorial eye with a broader creative practice spanning digital art, visual communication, and Computer Science.
+                </p>
+              </div>
+              <blockquote className="photographer-quote">
                 “{siteSettings.personalQuote}”
-              </p>
-              <div>
-                <Link to="/about" className="btn btn-primary">
-                  <span>Read David’s Full Bio &amp; Story</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Process & Client Proof */}
-      <section className="section-py" style={{ backgroundColor: 'var(--bg-elevated)', borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }} aria-labelledby="process-title">
-        <div className="container">
-          <div className="section-header">
-            <span className="section-label">How We Work</span>
-            <h2 id="process-title" className="section-title">The Three-Step Experience</h2>
-          </div>
-
-          <div className="process-grid">
-            <div className="process-card">
-              <span className="process-step-number">01</span>
-              <h3 className="process-title">Send a Brief</h3>
-              <p className="process-desc">
-                Submit an initial enquiry with your desired shoot type, date, and visual inspiration. We discuss your aesthetic and confirm availability personally.
-              </p>
-            </div>
-
-            <div className="process-card">
-              <span className="process-step-number">02</span>
-              <h3 className="process-title">Agree the Details</h3>
-              <p className="process-desc">
-                We finalize your moodboard, location or studio booking in Lagos, wardrobe direction, and session timeline with a transparent formal proposal.
-              </p>
-            </div>
-
-            <div className="process-card">
-              <span className="process-step-number">03</span>
-              <h3 className="process-title">Attend the Shoot</h3>
-              <p className="process-desc">
-                Enjoy a guided, music-infused session with natural coaching. Preview selections arrive in 48 hours, followed by master-retouched finals.
-              </p>
-            </div>
-          </div>
-
-          {/* Testimonials (rendered only when verified client quotes are approved) */}
-          {testimonials.some((test) => test.permissionApproved) && (
-            <div style={{ marginTop: '5rem' }}>
-              <div className="section-header">
-                <span className="section-label">Client Stories</span>
-                <h3 className="section-title" style={{ fontSize: '2rem' }}>Words from Past Shoots</h3>
-              </div>
-              <div className="testimonials-grid">
-                {testimonials
-                  .filter((test) => test.permissionApproved)
-                  .map((test) => (
-                    <div key={test.id} className="testimonial-card">
-                      <p className="testimonial-quote">“{test.quote}”</p>
-                      <div className="testimonial-author">
-                        <span className="testimonial-name">{test.clientName}</span>
-                        <span className="testimonial-type">{test.shootType}</span>
-                      </div>
-                    </div>
-                  ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="section-py" aria-labelledby="faq-title">
-        <div className="container" style={{ maxWidth: '960px' }}>
-          <div className="section-header">
-            <span className="section-label">Questions & Details</span>
-            <h2 id="faq-title" className="section-title">Frequently Asked Questions</h2>
-          </div>
-          <Accordion items={faqs} />
-        </div>
-      </section>
-
-      {/* Final Prompt / CTA */}
-      <section className="section-py section-dark" aria-label="Book your session">
-        <div className="container" style={{ textAlign: 'center', maxWidth: '780px' }}>
-          <span className="hero-badge" style={{ margin: '0 auto 1.5rem', display: 'inline-flex' }}>
-            <Sparkles size={14} aria-hidden="true" />
-            <span>Begin Your Creative Journey</span>
-          </span>
-          <h2 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', marginBottom: '1.25rem' }}>
-            Ready to create something memorable?
-          </h2>
-          <p style={{ color: 'var(--text-light-secondary)', fontSize: '1.15rem', marginBottom: '2rem', lineHeight: '1.6' }}>
-            Accepting commissions for editorial portraits, birthday celebrations, corporate events, weddings, and concerts in Lagos and worldwide.
-          </p>
-          <div className="home-quick-pills" aria-label="Quick-start shoot brief by category">
-            {[
-              { label: 'Weddings', service: 'weddings' },
-              { label: 'Events & Convocation', service: 'events' },
-              { label: 'Portraits', service: 'portraits' },
-              { label: 'Birthdays & Milestones', service: 'birthday-milestones' },
-              { label: 'Corporate & Brand', service: 'corporate' },
-            ].map((item) => (
-              <Link
-                key={item.service}
-                to={`/enquire?service=${item.service}`}
-                className="home-quick-pill"
-              >
-                {item.label}
+              </blockquote>
+              <Link to="/about" className="editorial-link">
+                <span>Read the Full Story</span>
+                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
               </Link>
-            ))}
+            </div>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
-            <Link to="/enquire" className="btn btn-light">
-              <span>Build a 30-Second Brief</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <a
-              href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(siteSettings.whatsappPrefillText)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline-light"
-            >
-              <MessageCircle size={16} aria-hidden="true" />
-              <span>Direct WhatsApp Chat</span>
-            </a>
+        </div>
+      </section>
+
+      {/* SECTION E: THE EXPERIENCE */}
+      <section
+        className="editorial-section surface-ivory-elevated experience-band"
+        aria-labelledby="experience-heading"
+      >
+        <div className="container">
+          <div
+            ref={experienceRef}
+            className={`reveal ${isExperienceVisible ? 'reveal--visible' : ''}`}
+          >
+            <div className="section-intro">
+              <h2 id="experience-heading" className="display-heading">
+                The Experience
+              </h2>
+              <div className="section-intro-aside">
+                <p className="section-intro-text">
+                  A calm, collaborative process designed so you can stay present in the moment while every meaningful detail is cared for.
+                </p>
+              </div>
+            </div>
+
+            <ol className="experience-grid">
+              {EXPERIENCE_STEPS.map((step) => (
+                <li key={step.num} className="experience-step">
+                  <span className="experience-num tabular-nums">{step.num}</span>
+                  <h3 className="experience-title">{step.title}</h3>
+                  <p className="experience-body">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION F: FINAL CONVERSION SECTION */}
+      <section id="contact" className="closing-section surface-dark" aria-labelledby="closing-heading">
+        <div className="closing-backdrop" aria-hidden="true">
+          <ResponsivePhoto
+            image={closingBackdrop}
+            sizes="100vw"
+            className="closing-backdrop-img"
+            loading="lazy"
+            style={{ objectPosition: closingBackdrop.focalPoint }}
+          />
+          <div className="closing-scrim" />
+        </div>
+
+        <div className="container">
+          <div
+            ref={closingRef}
+            className={`closing-inner reveal ${isClosingVisible ? 'reveal--visible' : ''}`}
+          >
+            <h2 id="closing-heading" className="closing-heading">
+              Every story deserves to be <em>remembered.</em>
+            </h2>
+            <p className="closing-lead">
+              Whether it is a wedding, an important milestone, a creative project or an event worth remembering, let us create something meaningful together.
+            </p>
+            <div className="closing-actions">
+              <Link to="/enquire" className="btn btn-solid">
+                <span>Let’s Create Something Together</span>
+                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+              <a
+                href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(siteSettings.whatsappPrefillText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                <MessageCircle size={15} strokeWidth={1.5} aria-hidden="true" />
+                <span>WhatsApp Enquiry</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
