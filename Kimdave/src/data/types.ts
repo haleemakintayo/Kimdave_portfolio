@@ -1,3 +1,10 @@
+export type ProjectCategory =
+  | 'Weddings'
+  | 'Convocation & Events'
+  | 'Milestones'
+  | 'Live Stage'
+  | 'Editorial Details';
+
 export interface ProjectImage {
   id: string;
   src: string;
@@ -18,7 +25,7 @@ export interface Project {
   id: string;
   slug: string;
   title: string;
-  category: 'Portraits' | 'Birthday & Milestones' | 'Editorial' | 'Events' | 'Commercial';
+  category: ProjectCategory;
   summary: string;
   coverImage: ProjectImage;
   images: ProjectImage[];
@@ -30,6 +37,18 @@ export interface Project {
   };
   featured: boolean;
   published: boolean;
+}
+
+export interface Discipline {
+  id: string;
+  number: string;
+  title: string;
+  enquirySlug: string;
+  workCategory?: ProjectCategory;
+  relatedProjectSlug?: string;
+  description: string;
+  note: string;
+  image: ProjectImage;
 }
 
 export interface Service {

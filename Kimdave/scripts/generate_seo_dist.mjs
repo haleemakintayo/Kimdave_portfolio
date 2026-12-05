@@ -368,18 +368,7 @@ function main() {
       ogType: 'website',
       jsonLd: {
         '@context': 'https://schema.org',
-        '@graph': [
-          ...basePersonAndBusiness,
-          {
-            '@type': 'FAQPage',
-            '@id': `${siteUrl}/#faq`,
-            mainEntity: faqs.map((f) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: { '@type': 'Answer', text: f.answer },
-            })),
-          },
-        ],
+        '@graph': [...basePersonAndBusiness],
       },
       noscriptHtml: `<main><h1>${escapeHtml(siteSettings.businessName)} — ${escapeHtml(siteSettings.tagline)}</h1><p>Led by ${escapeHtml(siteSettings.founderName)} in Lagos, Nigeria, covering Lagos, Ogun State, Nigeria, and worldwide across weddings, university convocations, corporate events, naming ceremonies, concerts, and editorial portraits.</p><ul>${publishedProjects.map((p) => `<li><a href="/work/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a> — ${escapeHtml(p.summary)}</li>`).join('')}</ul></main>`,
     },
@@ -461,6 +450,15 @@ function main() {
             '@id': `${siteUrl}/enquire#webpage`,
             url: `${siteUrl}/enquire`,
             name: 'Book a Shoot & Check Availability | Kim Dave Photography',
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${siteUrl}/enquire#faq`,
+            mainEntity: faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
           },
           makeBreadcrumbs([
             { name: 'Home', path: '/' },

@@ -6,7 +6,7 @@ export const projects: Project[] = [
     id: 'proj-4',
     slug: 'sacred-union-august-wedding',
     title: 'Sacred Union: Emerald & Plum Traditional Ceremony',
-    category: 'Events',
+    category: 'Weddings',
     summary:
       'A rich traditional wedding portrait study and sculptural accessory chronicle—pairing emerald lace and plum embroidered agbada with warm amber lighting on bridal and groom keepsakes.',
     featured: true,
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     id: 'proj-9',
     slug: 'oou-35th-convocation',
     title: 'OOU 35th Convocation: Ceremony & Quiet Pride',
-    category: 'Events',
+    category: 'Convocation & Events',
     summary:
       'A documentary account of Olabisi Onabanjo University’s 35th Convocation in Ago-Iwoye—moving from the morning procession and the weight of the mace to stage speeches, live violin interludes, and the quiet relief across a hall full of graduates.',
     featured: true,
@@ -238,7 +238,7 @@ export const projects: Project[] = [
     id: 'proj-7',
     slug: 'timeless-celebrations-wedding-stories',
     title: 'Timeless Celebrations: Selected Wedding Stories',
-    category: 'Events',
+    category: 'Weddings',
     summary:
       'A multi-chapter wedding archive moving from morning preparation and tailored agbada details to sunlit outdoor embraces, monochrome elegance, and playful contemporary portraits.',
     featured: true,
@@ -323,7 +323,7 @@ export const projects: Project[] = [
     id: 'proj-10',
     slug: 'first-light-naming-ceremony',
     title: 'First Light: A Naming Ceremony Story',
-    category: 'Birthday & Milestones',
+    category: 'Milestones',
     summary:
       'A quiet family morning marking a child’s eighth day—moving from still newborn breaths in soft blankets and window-lit silhouettes with both parents to spoken prayers beneath the white canopy.',
     featured: true,
@@ -382,7 +382,7 @@ export const projects: Project[] = [
     id: 'proj-12',
     slug: 'sacred-sound-live-worship-concert',
     title: 'Sacred Sound: Live Worship Night',
-    category: 'Events',
+    category: 'Live Stage',
     summary:
       'Live stage photography from an evening of worship—balancing deep sanctuary shadows, saturated cobalt and amber beams, and unguarded moments of surrender at the microphone.',
     featured: true,
@@ -434,7 +434,7 @@ export const projects: Project[] = [
     id: 'proj-11',
     slug: 'grace-and-remembrance-celebration-of-life',
     title: 'Grace & Remembrance: A Celebration of Life',
-    category: 'Events',
+    category: 'Convocation & Events',
     summary:
       'A respectful documentary chronicle of a family farewell service—moving with quiet discretion through church hymns, pallbearers in the nave, bowed heads in prayer, and sunlight gathered outdoors.',
     featured: true,
@@ -519,10 +519,10 @@ export const projects: Project[] = [
     id: 'proj-8',
     slug: 'art-of-the-details-bridal-styling',
     title: 'Art of the Details: Bridal Craft & Styling Study',
-    category: 'Events',
+    category: 'Editorial Details',
     summary:
       'An editorial macro series dedicated to crystal clutches, sculpted heels, woven aso-oke textiles, and keepsake timepieces photographed under moody directional light.',
-    featured: false,
+    featured: true,
     published: true,
     coverImage: toProjectImage('det24-01', {
       alt: 'Backlit crystal-embellished bridal clutch silhouetted in front of a glowing glass perfume decanter',

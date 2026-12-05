@@ -116,23 +116,44 @@ export function buildOrganizationAndPersonNodes(): JsonLdObject[] {
   return [websiteNode, personNode, businessNode];
 }
 
-export function buildHomeJsonLd(faqItems: FAQItem[]): JsonLdObject {
-  const faqNode: JsonLdObject = {
-    '@type': 'FAQPage',
-    '@id': `${siteSettings.siteUrl.replace(/\/+$/, '')}/#faq`,
-    mainEntity: faqItems.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
+export function buildHomeJsonLd(): JsonLdObject {
   return {
     '@context': 'https://schema.org',
-    '@graph': [...buildOrganizationAndPersonNodes(), faqNode],
+    '@graph': [...buildOrganizationAndPersonNodes()],
+  };
+}
+
+export function buildEnquireJsonLd(faqItems: FAQItem[]): JsonLdObject {
+  const baseUrl = siteSettings.siteUrl.replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        '@id': `${baseUrl}/enquire#webpage`,
+        url: `${baseUrl}/enquire`,
+        name: 'Book a Shoot & Check Availability | Kim Dave Photography',
+        description:
+          'Check availability and send a 30-second photography brief to Kim Dave Photography in Lagos, Nigeria.',
+        isPartOf: { '@id': `${baseUrl}/#website` },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${baseUrl}/enquire#faq`,
+        mainEntity: faqItems.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Enquire', path: '/enquire' },
+      ]),
+    ],
   };
 }
 
