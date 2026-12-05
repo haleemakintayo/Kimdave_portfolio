@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import type { FAQItem } from '../../data/types';
 
 interface AccordionProps {
@@ -23,7 +23,7 @@ export const Accordion: React.FC<AccordionProps> = ({ items }) => {
         const buttonId = `faq-btn-${item.id}`;
 
         return (
-          <div key={item.id} className={`faq-item ${isOpen ? 'open' : ''}`}>
+          <div key={item.id} className={`faq-item ${isOpen ? 'faq-item--open' : ''}`}>
             <button
               id={buttonId}
               type="button"
@@ -32,8 +32,8 @@ export const Accordion: React.FC<AccordionProps> = ({ items }) => {
               aria-expanded={isOpen}
               aria-controls={contentId}
             >
-              <span>{item.question}</span>
-              <ChevronDown size={20} className="faq-icon" aria-hidden="true" />
+              <span className="faq-question">{item.question}</span>
+              <Plus size={18} strokeWidth={1.5} className="faq-icon" aria-hidden="true" />
             </button>
             <div
               id={contentId}

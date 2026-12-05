@@ -34,17 +34,15 @@ export const Lightbox: React.FC<LightboxProps> = ({
     onNavigate((currentIndex + 1) % images.length);
   }, [currentIndex, images.length, onNavigate]);
 
-  // Keyboard navigation & focus management
   useEffect(() => {
     if (!isOpen) return;
 
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus close button on mount
-    setTimeout(() => {
+    const focusTimer = window.setTimeout(() => {
       closeBtnRef.current?.focus();
-    }, 50);
+    }, 40);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -59,7 +57,6 @@ export const Lightbox: React.FC<LightboxProps> = ({
         handleNext();
       }
 
-      // Focus trap within lightbox
       if (e.key === 'Tab' && containerRef.current) {
         const focusables = containerRef.current.querySelectorAll<HTMLElement>(
           'button, [href], [tabindex]:not([tabindex="-1"])'
@@ -72,24 +69,21 @@ export const Lightbox: React.FC<LightboxProps> = ({
             e.preventDefault();
             last?.focus();
           }
-        } else {
-          if (document.activeElement === last) {
-            e.preventDefault();
-            first?.focus();
-          }
+        } else if (document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
         }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, handleNext, handlePrev, onClose, triggerElement]);
 
-  // Preload adjacent frames for crisp prev/next Lightbox transitions
   useEffect(() => {
     if (!isOpen || images.length <= 1) return;
 
@@ -103,22 +97,15 @@ export const Lightbox: React.FC<LightboxProps> = ({
     });
   }, [isOpen, currentIndex, images]);
 
-  // Touch swipe handling
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (touchStart === null) return;
-    const touchEnd = e.changedTouches[0].clientX;
-    const diff = touchStart - touchEnd;
-
-    // Minimum swipe threshold 50px
-    if (diff > 50) {
-      handleNext();
-    } else if (diff < -50) {
-      handlePrev();
-    }
+    const diff = touchStart - e.changedTouches[0].clientX;
+    if (diff > 50) handleNext();
+    else if (diff < -50) handlePrev();
     setTouchStart(null);
   };
 
@@ -126,11 +113,11 @@ export const Lightbox: React.FC<LightboxProps> = ({
 
   return (
     <div
-      className="lightbox-backdrop open"
+      className="lightbox-backdrop"
       ref={containerRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Image gallery viewer"
+      aria-label="Photograph lightbox viewer"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -140,21 +127,21 @@ export const Lightbox: React.FC<LightboxProps> = ({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="lightbox-controls">
-        <span className="lightbox-counter" aria-live="polite">
-          {currentIndex + 1} / {images.length}
+      <div className="lightbox-topbar">
+        <span className="lightbox-counter tabular-nums" aria-live="polite">
+          {String(currentIndex + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
         </span>
         <button
           type="button"
           ref={closeBtnRef}
-          className="lightbox-btn"
+          className="lightbox-btn touch-target"
           onClick={() => {
             onClose();
             triggerElement?.focus();
           }}
-          aria-label="Close image viewer"
+          aria-label="Close photograph viewer"
         >
-          <X size={22} aria-hidden="true" />
+          <X size={20} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>
 
@@ -162,25 +149,26 @@ export const Lightbox: React.FC<LightboxProps> = ({
         <>
           <button
             type="button"
-            className="lightbox-btn lightbox-nav-btn lightbox-prev"
+            className="lightbox-btn lightbox-nav lightbox-prev touch-target"
             onClick={handlePrev}
             aria-label="Previous photograph"
           >
-            <ChevronLeft size={24} aria-hidden="true" />
+            <ChevronLeft size={22} strokeWidth={1.5} aria-hidden="true" />
           </button>
           <button
             type="button"
-            className="lightbox-btn lightbox-nav-btn lightbox-next"
+            className="lightbox-btn lightbox-nav lightbox-next touch-target"
             onClick={handleNext}
             aria-label="Next photograph"
           >
-            <ChevronRight size={24} aria-hidden="true" />
+            <ChevronRight size={22} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </>
       )}
 
-      <div className="lightbox-image-container">
+      <div className="lightbox-stage">
         <ResponsivePhoto
+          key={currentImage.id}
           image={currentImage}
           mode="lightbox"
           className="lightbox-img"

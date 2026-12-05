@@ -2,19 +2,17 @@ import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight,
-  Calendar,
   Check,
-  Clock,
   Copy,
   Mail,
-  MapPin,
   MessageCircle,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { siteSettings } from '../data/siteSettings';
+import { faqs } from '../data/faqs';
+import { Accordion } from '../components/ui/Accordion';
 import { SeoHead } from '../components/seo/SeoHead';
-import { buildSimplePageJsonLd } from '../data/seoSchema';
+import { buildEnquireJsonLd } from '../data/seoSchema';
 
 const SHOOT_TYPES = [
   { id: 'weddings', label: 'Wedding / Traditional' },
@@ -132,7 +130,6 @@ export const EnquirePage: React.FC = () => {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 3500);
     } catch {
-      // Fallback for restricted clipboard environments
       const textarea = document.createElement('textarea');
       textarea.value = briefMessage;
       textarea.style.position = 'fixed';
@@ -147,200 +144,195 @@ export const EnquirePage: React.FC = () => {
   };
 
   return (
-    <div className="section-py" style={{ minHeight: '85vh' }}>
+    <>
       <SeoHead
         title="Book a Shoot & Check Availability | Kim Dave Photography"
         description="Build a 30-second shoot brief and check availability directly with Kim Dave Photography via WhatsApp, Instagram DM (@kim.dave_photography), or email for weddings, convocations, portraits, and corporate events in Lagos, Ogun State & worldwide."
         path="/enquire"
-        jsonLd={buildSimplePageJsonLd(
-          'ContactPage',
-          'Book a Shoot & Check Availability | Kim Dave Photography',
-          'Check availability and send a 30-second photography brief to Kim Dave Photography in Lagos, Nigeria.',
-          '/enquire',
-          'Enquire'
-        )}
+        jsonLd={buildEnquireJsonLd(faqs)}
       />
-      <div className="container">
-        <header style={{ maxWidth: '760px', marginBottom: '3rem' }}>
-          <span className="section-label">30-Second Shoot Brief</span>
-          <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 3.85rem)', marginBottom: '1.1rem', lineHeight: '1.08' }}>
-            Check Availability Without the Long Form
-          </h1>
-          <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.65' }}>
-            Tap three details below to build your brief automatically, then send it straight to Kim Dave on WhatsApp, Instagram DM, or email.
-          </p>
-        </header>
 
-        <div className="enquiry-form-layout">
-          {/* Left Panel: Interactive 3-Tap Brief Builder */}
-          <section className="brief-builder" aria-label="Interactive shoot brief builder">
-            {referenceProject && (
-              <div className="brief-ref-tag" role="status">
-                <Sparkles size={14} aria-hidden="true" />
-                <span>
-                  Inspired by: <strong>{referenceProject}</strong>
-                </span>
-                <button
-                  type="button"
-                  className="brief-ref-clear"
-                  onClick={() => setReferenceProject('')}
-                  aria-label="Remove gallery reference"
-                >
-                  <X size={14} aria-hidden="true" />
-                </button>
-              </div>
-            )}
+      <header className="page-hero surface-dark">
+        <div className="container">
+          <div className="page-hero-inner">
+            <h1 className="page-hero-title">
+              Begin the <em>Conversation</em>
+            </h1>
+            <p className="page-hero-lead">
+              Select three details below to compose your shoot brief, then send it directly via WhatsApp, Instagram DM, or email.
+            </p>
+          </div>
+        </div>
+      </header>
 
-            {/* Step 1: Shoot Type */}
-            <div className="brief-step">
-              <div className="brief-step-header">
-                <span className="brief-step-num">01</span>
-                <h2>What are we shooting?</h2>
-              </div>
-              <div className="brief-pills" role="radiogroup" aria-label="Shoot type">
-                {SHOOT_TYPES.map((option) => {
-                  const isActive = shootType === option.label;
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={isActive}
-                      className={`brief-pill ${isActive ? 'brief-pill--active' : ''}`}
-                      onClick={() => setShootType(option.label)}
-                    >
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Step 2: Timing */}
-            <div className="brief-step">
-              <div className="brief-step-header">
-                <span className="brief-step-num">02</span>
-                <h2>When are you thinking?</h2>
-              </div>
-              <div className="brief-pills" role="radiogroup" aria-label="Shoot timing">
-                {TIMING_OPTIONS.map((option) => {
-                  const isActive = timing === option;
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      role="radio"
-                      aria-checked={isActive}
-                      className={`brief-pill ${isActive ? 'brief-pill--active' : ''}`}
-                      onClick={() => setTiming(option)}
-                    >
-                      {option}
-                    </button>
-                  );
-                })}
-              </div>
-              {timing === 'Specific Date' && (
-                <div className="brief-date-row">
-                  <label htmlFor="brief-specific-date" className="form-label">
-                    Target Date
-                  </label>
-                  <input
-                    id="brief-specific-date"
-                    type="date"
-                    min={minDateString}
-                    value={specificDate}
-                    onChange={(e) => setSpecificDate(e.target.value)}
-                    className="form-input"
-                  />
+      <section className="editorial-section surface-ivory" aria-label="Interactive shoot brief builder">
+        <div className="container">
+          <div className="enquire-layout">
+            <div className="brief-builder">
+              {referenceProject && (
+                <div className="brief-ref-tag" role="status">
+                  <span>
+                    Inspired by: <strong>{referenceProject}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    className="brief-ref-clear"
+                    onClick={() => setReferenceProject('')}
+                    aria-label="Remove gallery reference"
+                  >
+                    <X size={14} strokeWidth={1.5} aria-hidden="true" />
+                  </button>
                 </div>
               )}
-            </div>
 
-            {/* Step 3: Location */}
-            <div className="brief-step">
-              <div className="brief-step-header">
-                <span className="brief-step-num">03</span>
-                <h2>Where is the shoot?</h2>
+              <div className="brief-step">
+                <div className="brief-step-header">
+                  <span className="brief-step-num tabular-nums">01</span>
+                  <h2 className="brief-step-title">What are we photographing?</h2>
+                </div>
+                <div className="brief-options" role="radiogroup" aria-label="Shoot type">
+                  {SHOOT_TYPES.map((option) => {
+                    const isActive = shootType === option.label;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isActive}
+                        className={`brief-option ${isActive ? 'brief-option--active' : ''}`}
+                        onClick={() => setShootType(option.label)}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="brief-pills" role="radiogroup" aria-label="Shoot location">
-                {LOCATION_OPTIONS.map((option) => {
-                  const isActive = location === option;
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      role="radio"
-                      aria-checked={isActive}
-                      className={`brief-pill ${isActive ? 'brief-pill--active' : ''}`}
-                      onClick={() => setLocation(option)}
-                    >
-                      {option}
-                    </button>
-                  );
-                })}
+
+              <div className="brief-step">
+                <div className="brief-step-header">
+                  <span className="brief-step-num tabular-nums">02</span>
+                  <h2 className="brief-step-title">When are you thinking?</h2>
+                </div>
+                <div className="brief-options" role="radiogroup" aria-label="Shoot timing">
+                  {TIMING_OPTIONS.map((option) => {
+                    const isActive = timing === option;
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        role="radio"
+                        aria-checked={isActive}
+                        className={`brief-option ${isActive ? 'brief-option--active' : ''}`}
+                        onClick={() => setTiming(option)}
+                      >
+                        {option}
+                      </button>
+                    );
+                  })}
+                </div>
+                {timing === 'Specific Date' && (
+                  <div className="brief-date-row">
+                    <label htmlFor="brief-specific-date" className="field-label">
+                      Target Date
+                    </label>
+                    <input
+                      id="brief-specific-date"
+                      type="date"
+                      min={minDateString}
+                      value={specificDate}
+                      onChange={(e) => setSpecificDate(e.target.value)}
+                      className="field-input"
+                    />
+                  </div>
+                )}
               </div>
-            </div>
 
-            {/* Optional 1-Line Personal Details */}
-            <div className="brief-optional-grid">
-              <div className="form-group">
-                <label htmlFor="brief-name" className="form-label">
-                  Your Name <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(optional)</span>
-                </label>
-                <input
-                  id="brief-name"
-                  type="text"
-                  value={clientName}
-                  onChange={(e) => setClientName(e.target.value)}
-                  placeholder="e.g. Tunde A."
-                  maxLength={80}
-                  className="form-input"
-                />
+              <div className="brief-step">
+                <div className="brief-step-header">
+                  <span className="brief-step-num tabular-nums">03</span>
+                  <h2 className="brief-step-title">Where is the session?</h2>
+                </div>
+                <div className="brief-options" role="radiogroup" aria-label="Shoot location">
+                  {LOCATION_OPTIONS.map((option) => {
+                    const isActive = location === option;
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        role="radio"
+                        aria-checked={isActive}
+                        className={`brief-option ${isActive ? 'brief-option--active' : ''}`}
+                        onClick={() => setLocation(option)}
+                      >
+                        {option}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="form-group">
-                <label htmlFor="brief-note" className="form-label">
-                  Quick Note <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(optional)</span>
-                </label>
-                <input
-                  id="brief-note"
-                  type="text"
-                  value={quickNote}
-                  onChange={(e) => setQuickNote(e.target.value)}
-                  placeholder="Venue, guest count, or mood"
-                  maxLength={240}
-                  className="form-input"
-                />
+
+              <div className="brief-fields-grid">
+                <div className="field-group">
+                  <label htmlFor="brief-name" className="field-label">
+                    Your Name <span className="field-optional">(optional)</span>
+                  </label>
+                  <input
+                    id="brief-name"
+                    type="text"
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
+                    placeholder="e.g. Tunde A."
+                    maxLength={80}
+                    className="field-input"
+                  />
+                </div>
+                <div className="field-group">
+                  <label htmlFor="brief-note" className="field-label">
+                    Quick Note <span className="field-optional">(optional)</span>
+                  </label>
+                  <input
+                    id="brief-note"
+                    type="text"
+                    value={quickNote}
+                    onChange={(e) => setQuickNote(e.target.value)}
+                    placeholder="Venue, guest count, or mood"
+                    maxLength={240}
+                    className="field-input"
+                  />
+                </div>
               </div>
-            </div>
 
-            {/* Live Message Preview + 1-Tap Send Actions */}
-            <div className="brief-preview-card" aria-live="polite">
-              <span className="brief-preview-label">Ready-to-send message</span>
-              <p className="brief-preview-text">{briefMessage}</p>
+              <div className="brief-preview" aria-live="polite">
+                <span className="brief-preview-label">Ready-to-send brief</span>
+                <p className="brief-preview-text">{briefMessage}</p>
 
-              <div className="brief-actions">
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
-                >
-                  <MessageCircle size={18} aria-hidden="true" />
-                  <span>Send Brief on WhatsApp</span>
-                </a>
+                <div className="brief-actions">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-solid"
+                  >
+                    <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <span>Send Brief on WhatsApp</span>
+                  </a>
 
-                <div className="brief-secondary-actions">
                   <button
                     type="button"
                     onClick={handleCopyForInstagram}
-                    className="btn btn-outline btn-sm"
+                    className="btn btn-outline"
                   >
-                    {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-                    <span>{copied ? 'Brief Copied for IG DM' : 'Copy for Instagram DM'}</span>
+                    {copied ? (
+                      <Check size={15} strokeWidth={1.5} aria-hidden="true" />
+                    ) : (
+                      <Copy size={15} strokeWidth={1.5} aria-hidden="true" />
+                    )}
+                    <span>{copied ? 'Copied for Instagram DM' : 'Copy for Instagram DM'}</span>
                   </button>
 
-                  <a href={emailHref} className="btn btn-outline btn-sm">
-                    <Mail size={16} aria-hidden="true" />
+                  <a href={emailHref} className="btn btn-outline">
+                    <Mail size={15} strokeWidth={1.5} aria-hidden="true" />
                     <span>Send via Email</span>
                   </a>
                 </div>
@@ -350,87 +342,93 @@ export const EnquirePage: React.FC = () => {
                     href={siteSettings.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="brief-ig-followup"
+                    className="editorial-link brief-ig-followup"
                   >
-                    <span>Paste into {siteSettings.instagramHandle} DM</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <span>Open {siteSettings.instagramHandle} to paste your brief</span>
+                    <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 )}
               </div>
             </div>
-          </section>
 
-          {/* Right Panel: Concise Reassurances & Direct Channels */}
-          <aside className="enquiry-info-panel" aria-label="Booking details and direct channels">
-            <div className="enquiry-info-block">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <Clock size={18} aria-hidden="true" style={{ color: 'var(--accent-gold)' }} />
-                <h3>Fast Personal Reply</h3>
+            <aside id="direct-channels" className="enquire-aside" aria-label="Booking details and direct channels">
+              <div className="enquire-aside-block">
+                <h2 className="enquire-aside-title">Personal Response</h2>
+                <p>
+                  Every enquiry is reviewed and answered personally by {siteSettings.founderName} {siteSettings.responseExpectation.toLowerCase()}.
+                </p>
               </div>
-              <p>
-                Every message is answered directly by Kim Dave {siteSettings.responseExpectation.toLowerCase()}, with availability and tailored coverage options.
-              </p>
-            </div>
 
-            <div className="enquiry-info-block">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <MapPin size={18} aria-hidden="true" style={{ color: 'var(--accent-gold)' }} />
-                <h3>Lagos & Worldwide</h3>
+              <div className="enquire-aside-block">
+                <h2 className="enquire-aside-title">Coverage</h2>
+                <p>{siteSettings.serviceArea}.</p>
               </div>
-              <p>{siteSettings.serviceArea}.</p>
-            </div>
 
-            <div className="enquiry-info-block">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <Calendar size={18} aria-hidden="true" style={{ color: 'var(--accent-gold)' }} />
-                <h3>Securing Your Date</h3>
+              <div className="enquire-aside-block">
+                <h2 className="enquire-aside-title">Securing Your Date</h2>
+                <p>
+                  Once we align on coverage scope and deliverables, a 50% retainer confirms your date on the calendar.
+                </p>
               </div>
-              <p>
-                A 50% retainer confirms your date once we align on coverage scope and deliverables.
-              </p>
-            </div>
 
-            <div className="brief-direct-box">
-              <h4 style={{ fontSize: '0.95rem', fontWeight: 600 }}>Prefer to reach out directly?</h4>
-              <a
-                href={siteSettings.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline btn-sm"
-                style={{ width: '100%' }}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-                <span>Instagram: {siteSettings.instagramHandle}</span>
-              </a>
-              <a
-                href={`mailto:${siteSettings.email}`}
-                className="btn btn-outline btn-sm"
-                style={{ width: '100%' }}
-              >
-                <Mail size={16} aria-hidden="true" />
-                <span>{siteSettings.email}</span>
-              </a>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                {siteSettings.availabilityDisclaimer}
-              </p>
-            </div>
-          </aside>
+              <div className="enquire-aside-block">
+                <h2 className="enquire-aside-title">Direct Channels</h2>
+                <ul className="enquire-channel-list">
+                  <li>
+                    <a
+                      href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(siteSettings.whatsappPrefillText)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="enquire-channel-link"
+                    >
+                      <span>WhatsApp · {siteSettings.whatsappFormatted}</span>
+                      <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={siteSettings.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="enquire-channel-link"
+                    >
+                      <span>Instagram · {siteSettings.instagramHandle}</span>
+                      <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  </li>
+                  <li>
+                    <a href={`mailto:${siteSettings.email}`} className="enquire-channel-link">
+                      <span>{siteSettings.email}</span>
+                      <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  </li>
+                </ul>
+                <p className="enquire-disclaimer">{siteSettings.availabilityDisclaimer}</p>
+              </div>
+            </aside>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      {/* Frequently Asked Questions */}
+      <section
+        className="editorial-section surface-ivory-elevated experience-band"
+        aria-labelledby="faq-heading"
+      >
+        <div className="container">
+          <div className="faq-layout">
+            <div className="faq-intro">
+              <h2 id="faq-heading" className="display-heading">
+                Frequently Asked Questions
+              </h2>
+              <p className="section-intro-text">
+                Clear details on booking timelines, studio locations, travel outside Lagos, and gallery delivery.
+              </p>
+            </div>
+            <Accordion items={faqs} />
+          </div>
+        </div>
+      </section>
+    </>
   );
 };

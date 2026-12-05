@@ -1,13 +1,119 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Calendar, MapPin, User, Sparkles, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MessageCircle, Maximize2 } from 'lucide-react';
 import { projects } from '../data/projects';
 import { siteSettings } from '../data/siteSettings';
 import { Lightbox } from '../components/ui/Lightbox';
 import { ResponsivePhoto } from '../components/ui/ResponsivePhoto';
-import { ProjectCard } from '../components/work/ProjectCard';
 import { SeoHead } from '../components/seo/SeoHead';
 import { buildProjectJsonLd } from '../data/seoSchema';
+import { useInViewReveal } from '../hooks/useInViewReveal';
+import type { ProjectImage } from '../data/types';
+
+type SequenceRow =
+  | { type: 'cinema'; item: { img: ProjectImage; idx: number } }
+  | { type: 'diptych'; items: [{ img: ProjectImage; idx: number }, { img: ProjectImage; idx: number }]; variant: 'even' | 'asymmetric' }
+  | { type: 'solo'; item: { img: ProjectImage; idx: number } };
+
+function buildEditorialRows(
+  filteredImages: Array<{ img: ProjectImage; idx: number }>
+): SequenceRow[] {
+  const rows: SequenceRow[] = [];
+  let i = 0;
+  let diptychCount = 0;
+
+  while (i < filteredImages.length) {
+    const current = filteredImages[i];
+    const isLandscape = current.img.width > current.img.height;
+
+    if (isLandscape) {
+      rows.push({ type: 'cinema', item: current });
+      i += 1;
+      continue;
+    }
+
+    const next = filteredImages[i + 1];
+    if (next && next.img.width <= next.img.height) {
+      // Every third portrait pair becomes a solo + next pair to keep visual rhythm alive
+      if (diptychCount > 0 && diptychCount % 3 === 0 && filteredImages.length - i >= 3) {
+        rows.push({ type: 'solo', item: current });
+        i += 1;
+        diptychCount += 1;
+      } else {
+        rows.push({
+          type: 'diptych',
+          items: [current, next],
+          variant: diptychCount % 2 === 0 ? 'asymmetric' : 'even',
+        });
+        i += 2;
+        diptychCount += 1;
+      }
+    } else {
+      rows.push({ type: 'solo', item: current });
+      i += 1;
+    }
+  }
+
+  return rows;
+}
+
+interface SequenceFigureProps {
+  img: ProjectImage;
+  idx: number;
+  total: number;
+  sizes: string;
+  className?: string;
+  onOpen: (index: number, e: React.MouseEvent<HTMLElement>) => void;
+}
+
+const SequenceFigure: React.FC<SequenceFigureProps> = ({
+  img,
+  idx,
+  total,
+  sizes,
+  className = '',
+  onOpen,
+}) => {
+  const { ref, isVisible } = useInViewReveal<HTMLElement>({
+    threshold: 0.05,
+    rootMargin: '0px 0px 180px 0px',
+  });
+
+  return (
+    <figure
+      ref={ref}
+      className={`story-figure reveal ${isVisible ? 'reveal--visible' : ''} ${className}`}
+    >
+      <button
+        type="button"
+        className="story-figure-btn"
+        onClick={(e) => onOpen(idx, e)}
+        aria-label={`Open photograph ${idx + 1} of ${total}: ${img.alt}`}
+      >
+        <div className="story-figure-frame">
+          <ResponsivePhoto
+            image={img}
+            sizes={sizes}
+            className="story-figure-img"
+            loading="lazy"
+            includeDimensions
+          />
+          <span className="story-figure-expand" aria-hidden="true">
+            <Maximize2 size={14} strokeWidth={1.5} />
+          </span>
+        </div>
+      </button>
+      {img.caption && (
+        <figcaption className="story-figure-caption">
+          <span className="story-figure-num tabular-nums">
+            {String(idx + 1).padStart(2, '0')}
+          </span>
+          <span>{img.caption}</span>
+        </figcaption>
+      )}
+    </figure>
+  );
+};
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -15,16 +121,30 @@ export const ProjectDetailPage: React.FC = () => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [activeTriggerElement, setActiveTriggerElement] = useState<HTMLElement | null>(null);
 
-  const project = projects.find((p) => p.slug === slug && p.published);
+  const publishedProjects = useMemo(() => projects.filter((p) => p.published), []);
+  const currentProjectIdx = publishedProjects.findIndex((p) => p.slug === slug);
+  const project = currentProjectIdx >= 0 ? publishedProjects[currentProjectIdx] : undefined;
+
+  const sequenceRows = useMemo(() => {
+    if (!project) return [];
+    const filtered = project.images
+      .map((img, idx) => ({ img, idx }))
+      .filter(
+        ({ img }) =>
+          !(
+            project.images.length > 1 &&
+            (img.id === project.coverImage.id || img.src === project.coverImage.src)
+          )
+      );
+    return buildEditorialRows(filtered);
+  }, [project]);
 
   if (!project) {
     return <Navigate to="/work" replace />;
   }
 
-  // Related projects (same category or others, max 2)
-  const relatedProjects = projects
-    .filter((p) => p.id !== project.id && p.published)
-    .slice(0, 2);
+  const nextProject =
+    publishedProjects[(currentProjectIdx + 1) % publishedProjects.length];
 
   const foundCoverIdx = project.images.findIndex(
     (img) => img.id === project.coverImage.id || img.src === project.coverImage.src
@@ -37,39 +157,17 @@ export const ProjectDetailPage: React.FC = () => {
     setLightboxOpen(true);
   };
 
-  const filteredImages = project.images
-    .map((img, idx) => ({ img, idx }))
-    .filter(
-      ({ img }) =>
-        !(
-          project.images.length > 1 &&
-          (img.id === project.coverImage.id || img.src === project.coverImage.src)
-        )
-    );
-
-  const sequenceItems: Array<{ img: typeof project.coverImage; idx: number; isLandscape: boolean; isSoloPortrait: boolean }> = [];
-  let portraitCol = 0;
-  for (let i = 0; i < filteredImages.length; i += 1) {
-    const { img, idx } = filteredImages[i];
-    const isLandscape = img.width > img.height;
-    let isSoloPortrait = false;
-    if (isLandscape) {
-      portraitCol = 0;
-    } else if (portraitCol === 0) {
-      const nextItem = filteredImages[i + 1];
-      if (!nextItem || nextItem.img.width > nextItem.img.height) {
-        isSoloPortrait = true;
-      } else {
-        portraitCol = 1;
-      }
-    } else {
-      portraitCol = 0;
-    }
-    sequenceItems.push({ img, idx, isLandscape, isSoloPortrait });
-  }
+  const enquiryServiceParam =
+    project.category === 'Weddings' || project.category === 'Editorial Details'
+      ? 'weddings'
+      : project.category === 'Milestones'
+        ? 'birthday-milestones'
+        : project.category === 'Live Stage'
+          ? 'concert'
+          : 'events';
 
   return (
-    <article className="section-py" style={{ minHeight: '80vh' }}>
+    <article>
       <SeoHead
         title={`${project.title} | Kim Dave Photography`}
         description={project.summary}
@@ -79,203 +177,198 @@ export const ProjectDetailPage: React.FC = () => {
         type="article"
         jsonLd={buildProjectJsonLd(project)}
       />
-      <div className="container">
-        {/* Back navigation */}
-        <div style={{ marginBottom: '2.5rem' }}>
-          <Link
-            to="/work"
-            className="btn-outline-link"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}
+
+      {/* Immersive Dark Opening */}
+      <header className="project-hero surface-dark">
+        <div className="container">
+          <div className="project-hero-top">
+            <Link to="/work" className="back-link">
+              <ArrowLeft size={15} strokeWidth={1.5} aria-hidden="true" />
+              <span>Selected Work</span>
+            </Link>
+            <span className="project-hero-count tabular-nums">
+              {project.images.length} Photographs
+            </span>
+          </div>
+
+          <div className="project-hero-header">
+            <h1 className="project-hero-title">{project.title}</h1>
+            <p className="project-hero-summary">{project.summary}</p>
+          </div>
+
+          <dl className="project-ledger">
+            <div className="project-ledger-item">
+              <dt>Category</dt>
+              <dd>{project.category}</dd>
+            </div>
+            {project.details?.date && (
+              <div className="project-ledger-item">
+                <dt>Date</dt>
+                <dd className="tabular-nums">{project.details.date}</dd>
+              </div>
+            )}
+            {project.details?.location && (
+              <div className="project-ledger-item">
+                <dt>Location</dt>
+                <dd>{project.details.location}</dd>
+              </div>
+            )}
+            {project.details?.client && (
+              <div className="project-ledger-item">
+                <dt>Commission</dt>
+                <dd>{project.details.client}</dd>
+              </div>
+            )}
+          </dl>
+
+          <button
+            type="button"
+            className="project-opening-plate"
+            onClick={(e) => handleOpenLightbox(coverImageIndex, e)}
+            aria-label={`Open opening photograph: ${project.coverImage.alt}`}
           >
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span>Back to All Work</span>
-          </Link>
+            <ResponsivePhoto
+              image={project.coverImage}
+              sizes="(min-width: 1280px) 1280px, 96vw"
+              className="project-opening-img"
+              loading="eager"
+              style={{ objectPosition: project.coverImage.focalPoint || '50% 24%' }}
+            />
+            <span className="story-figure-expand" aria-hidden="true">
+              <Maximize2 size={15} strokeWidth={1.5} />
+            </span>
+          </button>
         </div>
+      </header>
 
-        {/* Project Header */}
-        <header style={{ maxWidth: '900px', marginBottom: '3rem' }}>
-          <span className="section-label" style={{ marginBottom: '0.75rem', display: 'inline-block' }}>
-            {project.category}
-          </span>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '1.25rem', lineHeight: '1.1' }}>
-            {project.title}
-          </h1>
-          <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', lineHeight: '1.6', marginBottom: '2rem' }}>
-            {project.summary}
-          </p>
+      {/* Editorial Photograph Sequence on Warm Ivory */}
+      <section className="editorial-section surface-ivory" aria-label="Editorial photograph sequence">
+        <div className="container">
+          <div className="story-sequence">
+            {sequenceRows.map((row, rowIdx) => {
+              if (row.type === 'cinema') {
+                return (
+                  <div key={`cinema-${row.item.img.id}`} className="sequence-cinema">
+                    <SequenceFigure
+                      img={row.item.img}
+                      idx={row.item.idx}
+                      total={project.images.length}
+                      sizes="(min-width: 1280px) 1240px, 96vw"
+                      onOpen={handleOpenLightbox}
+                    />
+                  </div>
+                );
+              }
 
-          {/* Metadata Block */}
-          {project.details && (
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '1.5rem 2.5rem',
-                padding: '1.25rem 0',
-                borderTop: '1px solid var(--border-subtle)',
-                borderBottom: '1px solid var(--border-subtle)',
-                fontSize: '0.88rem',
-                color: 'var(--text-secondary)',
-              }}
-            >
-              {project.details.location && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <MapPin size={16} aria-hidden="true" style={{ color: 'var(--text-primary)' }} />
-                  <span>{project.details.location}</span>
-                </div>
-              )}
-              {project.details.date && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <Calendar size={16} aria-hidden="true" style={{ color: 'var(--text-primary)' }} />
-                  <span>{project.details.date}</span>
-                </div>
-              )}
-              {project.details.client && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <User size={16} aria-hidden="true" style={{ color: 'var(--text-primary)' }} />
-                  <span>{project.details.client}</span>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Credits if available */}
-          {project.details?.credits && project.details.credits.length > 0 && (
-            <div style={{ marginTop: '1rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-              {project.details.credits.join(' • ')}
-            </div>
-          )}
-        </header>
-
-        {/* Hero Cover Image */}
-        <div
-          className="gallery-item gallery-item--hero"
-          style={{ marginBottom: '2rem' }}
-          onClick={(e) => handleOpenLightbox(coverImageIndex, e)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleOpenLightbox(coverImageIndex, e as unknown as React.MouseEvent<HTMLElement>);
-            }
-          }}
-          aria-label={`Open cover photo: ${project.coverImage.alt}`}
-        >
-          <ResponsivePhoto
-            image={project.coverImage}
-            sizes="(min-width: 1280px) 1200px, 94vw"
-            loading="eager"
-            style={{ width: '100%', maxHeight: '78vh', objectFit: 'cover', objectPosition: project.coverImage.focalPoint || '50% 50%' }}
-          />
-        </div>
-
-        {/* Narrative Photo Sequence (Preserving Natural Aspect Ratios) */}
-        <section aria-label="Project photograph sequence">
-          <div className="project-gallery-sequence">
-            {sequenceItems.map(({ img, idx, isLandscape, isSoloPortrait }) => {
-              const orientationClass = isLandscape
-                ? 'gallery-item--landscape'
-                : isSoloPortrait
-                  ? 'gallery-item--portrait gallery-item--solo-portrait'
-                  : 'gallery-item--portrait';
-
-              const imageSizes = isLandscape
-                ? '(min-width: 1280px) 1200px, 94vw'
-                : isSoloPortrait
-                  ? '(min-width: 768px) 680px, 94vw'
-                  : '(min-width: 768px) 580px, 94vw';
+              if (row.type === 'solo') {
+                return (
+                  <div key={`solo-${row.item.img.id}`} className="sequence-solo">
+                    <SequenceFigure
+                      img={row.item.img}
+                      idx={row.item.idx}
+                      total={project.images.length}
+                      sizes="(min-width: 768px) 680px, 94vw"
+                      onOpen={handleOpenLightbox}
+                    />
+                  </div>
+                );
+              }
 
               return (
-                <figure
-                  key={img.id}
-                  className={`gallery-item ${orientationClass}`}
-                  onClick={(e) => handleOpenLightbox(idx, e)}
-                  tabIndex={0}
-                  role="button"
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleOpenLightbox(idx, e as unknown as React.MouseEvent<HTMLElement>);
-                    }
-                  }}
-                  aria-label={`Open photograph ${idx + 1} of ${project.images.length}: ${img.alt}`}
+                <div
+                  key={`diptych-${rowIdx}-${row.items[0].img.id}`}
+                  className={`sequence-diptych sequence-diptych--${row.variant}`}
                 >
-                  <ResponsivePhoto
-                    image={img}
-                    sizes={imageSizes}
-                    loading="lazy"
-                    includeDimensions
+                  <SequenceFigure
+                    img={row.items[0].img}
+                    idx={row.items[0].idx}
+                    total={project.images.length}
+                    sizes="(min-width: 768px) 580px, 94vw"
+                    onOpen={handleOpenLightbox}
                   />
-                  {img.caption && (
-                    <figcaption className="gallery-caption">
-                      {img.caption}
-                    </figcaption>
-                  )}
-                </figure>
+                  <SequenceFigure
+                    img={row.items[1].img}
+                    idx={row.items[1].idx}
+                    total={project.images.length}
+                    sizes="(min-width: 768px) 520px, 94vw"
+                    className="sequence-diptych-second"
+                    onOpen={handleOpenLightbox}
+                  />
+                </div>
               );
             })}
           </div>
-        </section>
 
-        {/* Next Action / Project CTA */}
-        <section
-          style={{
-            margin: '4rem 0',
-            padding: '3rem 2rem',
-            backgroundColor: 'var(--bg-elevated)',
-            borderRadius: 'var(--radius-sm)',
-            border: '1px solid var(--border-subtle)',
-            textAlign: 'center',
-          }}
-        >
-          <span className="hero-badge" style={{ margin: '0 auto 1rem', display: 'inline-flex' }}>
-            <Sparkles size={14} aria-hidden="true" />
-            <span>Commission a Similar Session</span>
-          </span>
-          <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Interested in a similar vision?</h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '540px', margin: '0 auto 1.75rem', lineHeight: '1.6' }}>
-            Let’s discuss your upcoming milestone, editorial brief, or celebration. Dates are confirmed individually.
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', justifyContent: 'center' }}>
-            <Link
-              to={`/enquire?service=${encodeURIComponent(project.category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-'))}&ref=${encodeURIComponent(project.title)}`}
-              className="btn btn-primary"
-            >
-              <span>Build a 30-Second Brief</span>
-              <ArrowRight size={16} aria-hidden="true" />
+          {project.details?.credits && project.details.credits.length > 0 && (
+            <p className="project-credits">{project.details.credits.join(' · ')}</p>
+          )}
+        </div>
+      </section>
+
+      {/* Commission Enquiry CTA */}
+      <section className="project-enquiry surface-dark" aria-label="Commission a similar session">
+        <div className="container">
+          <div className="project-enquiry-inner">
+            <h2 className="project-enquiry-title">
+              Planning a story of your <em>own?</em>
+            </h2>
+            <p className="project-enquiry-lead">
+              Share your date, location, and occasion. Dates are confirmed personally across Lagos, Ogun State, and international destinations.
+            </p>
+            <div className="closing-actions">
+              <Link
+                to={`/enquire?service=${enquiryServiceParam}&ref=${encodeURIComponent(project.title)}`}
+                className="btn btn-solid"
+              >
+                <span>Enquire About This Style</span>
+                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+              <a
+                href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(
+                  `Hello Kim Dave, I loved your "${project.title}" story and would like to check availability for a similar commission.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                <MessageCircle size={15} strokeWidth={1.5} aria-hidden="true" />
+                <span>WhatsApp Enquiry</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Next Story Navigation */}
+      {nextProject && nextProject.id !== project.id && (
+        <section className="next-story surface-ivory" aria-label="Next photographic story">
+          <div className="container">
+            <Link to={`/work/${nextProject.slug}`} className="next-story-link">
+              <div className="next-story-copy">
+                <span className="next-story-meta">
+                  Next Story · {nextProject.category}
+                  {nextProject.details?.date ? ` · ${nextProject.details.date}` : ''}
+                </span>
+                <h2 className="next-story-title">{nextProject.title}</h2>
+                <span className="editorial-link">
+                  <span>Open Story</span>
+                  <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                </span>
+              </div>
+              <div className="next-story-thumb">
+                <ResponsivePhoto
+                  image={nextProject.coverImage}
+                  sizes="(min-width: 768px) 380px, 94vw"
+                  className="story-photo"
+                  loading="lazy"
+                  style={{ objectPosition: nextProject.coverImage.focalPoint || '50% 24%' }}
+                />
+              </div>
             </Link>
-            <a
-              href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(
-                `Hi Kim Dave, I loved your "${project.title}" series and would like to check availability for a similar shoot.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-whatsapp"
-            >
-              <MessageCircle size={16} aria-hidden="true" />
-              <span>WhatsApp About This Style</span>
-            </a>
           </div>
         </section>
+      )}
 
-        {/* Related Projects */}
-        {relatedProjects.length > 0 && (
-          <section style={{ marginTop: '5rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '4rem' }}>
-            <div className="section-header">
-              <span className="section-label">More Work</span>
-              <h2 className="section-title">Related Projects</h2>
-            </div>
-            <div className="projects-grid">
-              {relatedProjects.map((p) => (
-                <ProjectCard key={p.id} project={p} />
-              ))}
-            </div>
-          </section>
-        )}
-      </div>
-
-      {/* Lightbox Dialog */}
       <Lightbox
         images={project.images}
         currentIndex={activeImageIndex}
