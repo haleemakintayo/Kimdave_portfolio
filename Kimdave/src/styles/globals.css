@@ -1,6 +1,8 @@
 @import './variables.css';
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -10,20 +12,47 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  scrollbar-color: #4A443C #0D0C0B;
+  scrollbar-width: thin;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--obsidian);
+  color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 1.0625rem; /* ~17px desktop readable body */
-  line-height: 1.6;
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Themed browser surfaces */
+::selection {
+  background-color: var(--champagne);
+  color: var(--obsidian);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3B3630;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--champagne);
 }
 
 #root {
@@ -36,15 +65,23 @@ main {
   flex: 1 0 auto;
 }
 
-img, picture, video, canvas, svg {
+img,
+picture,
+video,
+canvas,
+svg {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-input, button, textarea, select {
+input,
+button,
+textarea,
+select {
   font: inherit;
   color: inherit;
+  caret-color: var(--accent);
 }
 
 button {
@@ -57,26 +94,62 @@ button {
 a {
   color: inherit;
   text-decoration: none;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
 }
 
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
+/* Editorial Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.15;
+  font-weight: 400;
+  line-height: 1.06;
   letter-spacing: -0.02em;
-  color: inherit;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+em {
+  font-style: italic;
+}
+
+/* Surface helpers */
+.surface-dark,
+.surface-ivory,
+.surface-ivory-elevated {
+  background-color: var(--bg);
+  color: var(--ink);
 }
 
 /* Accessible focus styles */
 :focus-visible {
-  outline: 2px solid var(--text-primary);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-.dark :focus-visible,
-[data-theme="dark"] :focus-visible {
-  outline-color: var(--text-light);
+/* Skip to main content */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.7rem 1.25rem;
+  background-color: var(--ivory);
+  color: var(--obsidian);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: top var(--duration-fast) var(--ease-editorial);
+}
+
+.skip-link:focus {
+  top: 1rem;
 }
 
 /* Screen reader only utility */
@@ -92,14 +165,19 @@ h1, h2, h3, h4, h5, h6 {
   border: 0;
 }
 
+/* Tabular numerals for counters, dates, and indices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Layout Container */
 .container {
   width: 100%;
-  max-width: var(--container-max-width);
+  max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 @media (min-width: 768px) {
@@ -109,14 +187,14 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .container {
-    padding-left: 3.5rem;
-    padding-right: 3.5rem;
+    padding-left: 3.75rem;
+    padding-right: 3.75rem;
   }
 }
 
-/* Touch Targets: minimum 44px */
+/* Minimum 44x44px touch targets */
 .touch-target {
   min-height: 44px;
   min-width: 44px;
@@ -125,65 +203,61 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: center;
 }
 
-/* Theme View Transition — Organic Darkroom Ink-Wash Reveal */
-html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-  transition: none !important;
+/* Editorial Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--duration-slow) var(--ease-editorial),
+    transform var(--duration-slow) var(--ease-editorial);
 }
 
-::view-transition-group(root) {
-  animation: none;
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+.reveal-delay-1 {
+  transition-delay: 80ms;
 }
 
-::view-transition-old(root) {
-  z-index: 1;
+.reveal-delay-2 {
+  transition-delay: 160ms;
 }
 
-::view-transition-new(root) {
-  z-index: 9999;
-  -webkit-mask-image: url('../assets/masks/theme-ink-sprite.webp');
-  mask-image: url('../assets/masks/theme-ink-sprite.webp');
-  -webkit-mask-size: 2400% 100%;
-  mask-size: 2400% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 0% 0%;
-  mask-position: 0% 0%;
-  animation: theme-ink-wash 750ms steps(23, end) both;
+.reveal-delay-3 {
+  transition-delay: 240ms;
 }
 
-@keyframes theme-ink-wash {
+/* Smooth Route Entrance */
+.page-enter {
+  animation: pageFadeIn 420ms var(--ease-editorial) both;
+}
+
+@keyframes pageFadeIn {
   from {
-    -webkit-mask-position: 0% 0%;
-    mask-position: 0% 0%;
+    opacity: 0;
+    transform: translateY(6px);
   }
   to {
-    -webkit-mask-position: 100% 0%;
-    mask-position: 100% 0%;
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
