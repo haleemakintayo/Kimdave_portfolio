@@ -1,8 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { X, ArrowRight, MessageCircle, Sun, Moon } from 'lucide-react';
+import { X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { siteSettings } from '../../data/siteSettings';
-import { useTheme } from '../../context/useTheme';
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -11,28 +10,27 @@ interface MobileDrawerProps {
 }
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Home' },
-  { to: '/work', label: 'Work' },
-  { to: '/about', label: 'About' },
-  { to: '/enquire', label: 'Enquire' },
+  { to: '/', label: 'Home', index: '01' },
+  { to: '/work', label: 'Work', index: '02' },
+  { to: '/#disciplines', label: 'Services', index: '03' },
+  { to: '/about', label: 'About', index: '04' },
+  { to: '/#contact', label: 'Contact', index: '05' },
 ] as const;
 
 export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, triggerRef }) => {
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const prevPathnameRef = useRef<string>('');
+  const prevLocationRef = useRef<string>('');
   const location = useLocation();
-  const { theme, toggleTheme } = useTheme();
 
-  // Close ONLY when the route actually changes while the drawer is open
   useEffect(() => {
-    if (prevPathnameRef.current && prevPathnameRef.current !== location.pathname && isOpen) {
+    const currentKey = `${location.pathname}${location.hash}`;
+    if (prevLocationRef.current && prevLocationRef.current !== currentKey && isOpen) {
       onClose();
     }
-    prevPathnameRef.current = location.pathname;
-  }, [location.pathname, isOpen, onClose]);
+    prevLocationRef.current = currentKey;
+  }, [location.pathname, location.hash, isOpen, onClose]);
 
-  // Handle escape key, scroll lock, and focus trap
   useEffect(() => {
     if (!isOpen) return;
 
@@ -51,26 +49,25 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, tri
       }
 
       if (e.key === 'Tab' && drawerRef.current) {
-        const focusableElements = drawerRef.current.querySelectorAll<HTMLElement>(
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
         );
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
 
         if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
+          if (document.activeElement === first) {
             e.preventDefault();
-            lastElement?.focus();
+            last?.focus();
           }
-        } else if (document.activeElement === lastElement) {
+        } else if (document.activeElement === last) {
           e.preventDefault();
-          firstElement?.focus();
+          first?.focus();
         }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-
     return () => {
       window.clearTimeout(focusTimer);
       if (originalOverflow) {
@@ -82,9 +79,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, tri
     };
   }, [isOpen, onClose, triggerRef]);
 
-  const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/';
-    return location.pathname.startsWith(path);
+  const isActive = (to: string) => {
+    if (to === '/') return location.pathname === '/' && !location.hash;
+    if (to.startsWith('/#')) return location.pathname === '/' && location.hash === to.slice(1);
+    return location.pathname.startsWith(to);
   };
 
   return (
@@ -100,38 +98,28 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, tri
     >
       <div
         id="mobile-navigation"
-        className="mobile-drawer-content"
+        className="mobile-drawer-content surface-dark"
         ref={drawerRef}
         role="dialog"
         aria-modal="true"
         aria-label="Navigation Menu"
       >
         <div className="drawer-header">
-          <span className="brand-wordmark">
-            <span>{siteSettings.brandName}</span>
-          </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <button
-              type="button"
-              className="theme-toggle-btn touch-target"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            >
-              {theme === 'dark' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
-            </button>
-            <button
-              type="button"
-              ref={closeBtnRef}
-              className="menu-toggle touch-target"
-              onClick={() => {
-                onClose();
-                triggerRef?.current?.focus();
-              }}
-              aria-label="Close navigation menu"
-            >
-              <X size={22} aria-hidden="true" />
-            </button>
-          </div>
+          <Link to="/" className="brand-wordmark" onClick={onClose}>
+            <span className="brand-wordmark-name">{siteSettings.brandName}</span>
+          </Link>
+          <button
+            type="button"
+            ref={closeBtnRef}
+            className="drawer-close touch-target"
+            onClick={() => {
+              onClose();
+              triggerRef?.current?.focus();
+            }}
+            aria-label="Close navigation menu"
+          >
+            <X size={22} strokeWidth={1.5} aria-hidden="true" />
+          </button>
         </div>
 
         <nav className="drawer-links" aria-label="Mobile Navigation Links">
@@ -145,47 +133,31 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose, tri
                 aria-current={active ? 'page' : undefined}
                 onClick={onClose}
               >
-                <span className="drawer-link-label">
-                  {active && <span className="drawer-active-dot" aria-hidden="true" />}
+                <span className="drawer-link-left">
+                  <span className="drawer-link-index tabular-nums">{item.index}</span>
                   <span>{item.label}</span>
                 </span>
-                <ArrowRight size={18} aria-hidden="true" />
+                <ArrowUpRight size={18} strokeWidth={1.4} aria-hidden="true" />
               </Link>
             );
           })}
         </nav>
 
         <div className="drawer-footer">
-          <Link to="/enquire" className="btn btn-primary" onClick={onClose}>
-            Build a 30-Second Brief
+          <Link to="/enquire" className="btn btn-solid" onClick={onClose}>
+            <span>Book a Session</span>
           </Link>
           <a
             href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(siteSettings.whatsappPrefillText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-whatsapp"
-            aria-label="Chat with Kim Dave on WhatsApp"
-          >
-            <MessageCircle size={18} aria-hidden="true" />
-            <span>WhatsApp Chat</span>
-          </a>
-          <a
-            href={siteSettings.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="btn btn-outline"
-            aria-label={`Follow ${siteSettings.businessName} on Instagram (${siteSettings.instagramHandle})`}
+            aria-label="WhatsApp Enquiry with Kim Dave Photography"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-            </svg>
-            <span>{siteSettings.instagramHandle}</span>
+            <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
+            <span>WhatsApp Enquiry</span>
           </a>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', textAlign: 'center', marginTop: '0.5rem' }}>
-            {siteSettings.serviceArea}
-          </p>
+          <p className="drawer-location">{siteSettings.serviceArea}</p>
         </div>
       </div>
     </div>

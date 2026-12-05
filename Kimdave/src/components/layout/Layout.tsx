@@ -1,39 +1,33 @@
 import React, { useState, useRef } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { MobileDrawer } from './MobileDrawer';
 import { Footer } from './Footer';
-import { QuickWhatsAppButton } from '../ui/QuickWhatsAppButton';
 
 export const Layout: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
-
-  const handleOpenMobileMenu = () => {
-    setIsMobileMenuOpen(true);
-  };
-
-  const handleCloseMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
+  const location = useLocation();
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Header
-        onOpenMobileMenu={handleOpenMobileMenu}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         isMobileMenuOpen={isMobileMenuOpen}
         menuTriggerRef={menuTriggerRef}
       />
       <MobileDrawer
         isOpen={isMobileMenuOpen}
-        onClose={handleCloseMobileMenu}
+        onClose={() => setIsMobileMenuOpen(false)}
         triggerRef={menuTriggerRef}
       />
-      <main id="main-content">
+      <main id="main-content" key={location.pathname} className="page-enter">
         <Outlet />
       </main>
       <Footer />
-      <QuickWhatsAppButton hidden={isMobileMenuOpen} />
     </>
   );
 };
